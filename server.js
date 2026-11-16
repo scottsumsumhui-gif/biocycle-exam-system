@@ -859,6 +859,23 @@ app.post('/api/exam/submit', authRequired('employee'), async (req, res) => {
   results.push(newResult);
   await saveJSON('exam_results.json', results);
 
+  // 逐題作答詳情存獨立 key（exam_detail_<resultId>.json），唔塞入 exam_results
+  // 免得每條記錄多 1.5KB、拖慢 dashboard / 成績列表同 CSV。
+  // 失敗只 log，絕不影響交卷（成績已經寫入）。
+  try {
+    await saveJSON(`exam_detail_${resultId}.json`, {
+      result_id: resultId,
+      employee_id: emp.id,
+      topic_id: tid,
+      month: currentMonth,
+      year: currentYear,
+      saved_at: nowStr(),
+      details: questionDetails
+    });
+  } catch (e) {
+    console.error('[exam-detail] 儲存逐題詳情失敗 result', resultId, e.message);
+  }
+
   if (hasEssay && essayAnswers) {
     const allEssays = await loadJSON('essay_answers.json', []);
 
@@ -1425,6 +1442,47 @@ app.get('/api/admin/results', authRequired('admin'), requirePermission('results'
   res.json({ success: true, results });
 });
 
+// 逐題作答詳情（管理員睇「份卷錯邊題」）
+// 舊記錄（2026-11 或之前交卷）冇存過詳情 → details: null，前端會提示。
+app.get('/api/admin/results/:resultId/details', authRequired('admin'), requirePermission('results'), async (req, res) => {
+  const rid = parseInt(req.params.resultId);
+  if (!rid) return res.json({ success: false, error: '無效的成績編號' });
+
+  const results = await loadJSON('exam_results.json', []);
+  const result = results.find(r => r.id === rid);
+  if (!result) return res.json({ success: false, error: '找不到成績記錄' });
+
+  const employees = await loadJSON('employees.json', []);
+  const topics = await loadJSON('topics.json', []);
+  const jobLevels = await getJobLevels();
+  const emp = employees.find(e => e.id === result.employee_id);
+  const topic = topics.find(t => t.id === result.topic_id);
+  const criteria = getExamCriteria(emp?.level || '');
+  const saved = await loadJSON(`exam_detail_${rid}.json`, null);
+
+  res.json({
+    success: true,
+    meta: {
+      id: rid,
+      emp_name: emp?.name || '',
+      emp_number: emp?.emp_number || '',
+      level_label: levelLabelFromList(jobLevels, emp?.level || ''),
+      topic_name: topic?.name || '',
+      topic_name_en: topic?.name_en || '',
+      mc_correct: result.mc_correct,
+      mc_total: result.mc_total,
+      mc_score: result.mc_score,
+      passed: result.passed,
+      submitted_at: result.submitted_at,
+      time_used: result.time_used || 0,
+      month: result.month,
+      year: result.year,
+      max_wrong: criteria.maxWrong || 0
+    },
+    details: (saved && Array.isArray(saved.details) && saved.details.length) ? saved.details : null
+  });
+});
+
 app.get('/api/admin/essay-answers/:resultId', authRequired('admin'), requirePermission('grading'), async (req, res) => {
   const rid = parseInt(req.params.resultId);
   const answers = (await loadJSON('essay_answers.json', [])).filter(a => a.result_id === rid);
@@ -1521,6 +1579,19 @@ app.delete('/api/admin/results/:id', authRequired('admin'), requirePermission('r
 
   results.splice(idx, 1);
   await saveJSON('exam_results.json', results);
+
+  // 同步刪除逐題作答詳情，避免殘留 orphan key
+  try {
+    const detailKey = `exam_detail_${rid}.json`;
+    if (redis && typeof redis.del === 'function') {
+      await redis.del(detailKey);
+    } else {
+      const fp = path.join(DATA_DIR, detailKey);
+      if (fs.existsSync(fp)) fs.unlinkSync(fp);
+    }
+  } catch (e) {
+    console.error('[exam-detail] 刪除逐題詳情失敗 result', rid, e && e.message);
+  }
 
   // 人手 DELETE 成績記錄時，**同步撤銷津貼 store 入面對應嘅考試事件**。
   // allowance.json 係獨立於 exam_results.json 嘅 store；淨係 delete 成績會殘留 orphan suspension，

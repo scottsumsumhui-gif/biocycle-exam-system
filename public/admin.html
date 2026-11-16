@@ -1893,7 +1893,7 @@ async function filterResults() {
       html += `<td>${r.essay_graded?'已評':'<span style="color:var(--warning)">待評</span>'}</td>`;
       html += `<td>${r.submitted_at}</td>`;
       const safeName = (r.emp_name || '').replace(/'/g, "\\'");
-      html += `<td><button class="btn btn-xs btn-danger" onclick="deleteResult(${r.id}, '${r.emp_number}', '${safeName}', '${r.submitted_at}')">刪除</button></td></tr>`;
+      html += `<td><button class="btn btn-xs btn-outline" onclick="showResultDetails(${r.id})">睇卷</button> <button class="btn btn-xs btn-danger" onclick="deleteResult(${r.id}, '${r.emp_number}', '${safeName}', '${r.submitted_at}')">刪除</button></td></tr>`;
     }
     html += `</tbody></table>`;
     if (data.results.length === 0) {
@@ -1914,6 +1914,103 @@ function exportCSV() {
   if (month) params.set('month', month);
   if (year) params.set('year', year);
   window.open(API + `/api/admin/export-csv?${params}`, '_blank');
+}
+
+// ===== 逐題作答詳情（睇卷：邊題答錯、佢揀咩、正確答案）=====
+async function showResultDetails(rid) {
+  try {
+    const res = await fetch(API + `/api/admin/results/${rid}/details`, {credentials:'include'});
+    const handled = await handleApiError(res, '載入試卷詳情失敗');
+    if (!handled) return;
+    const data = await handled.json();
+    if (!data.success) { alert('❌ ' + (data.error || '載入失敗')); return; }
+
+    const m = data.meta || {};
+    const details = data.details;
+    const wrongCount = details ? details.filter(d => !d.isCorrect).length : 0;
+
+    let body = '';
+    body += `<div style="background:var(--bg-alt,#f4f7f9);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px;line-height:1.7">`;
+    body += `<div><strong>MC 得分：</strong><span style="font-weight:800;color:${m.passed ? '#1a8a4f' : '#d12b2b'}">${m.mc_score}%</span>　（答對 ${m.mc_correct} / ${m.mc_total}，錯 ${m.mc_total - m.mc_correct} 題）</div>`;
+    body += `<div><strong>合格線：</strong>最多可錯 ${m.max_wrong} 題　→　<span style="font-weight:700;color:${m.passed ? '#1a8a4f' : '#d12b2b'}">${m.passed ? '合格' : '不合格'}</span></div>`;
+    body += `<div><strong>交卷時間：</strong>${esc(m.submitted_at || '')}${m.time_used ? `（用咗 ${Math.floor(m.time_used/60)} 分 ${m.time_used%60} 秒）` : ''}</div>`;
+    body += `</div>`;
+
+    if (!details) {
+      body += `<div style="padding:16px;border:1px dashed var(--border);border-radius:12px;color:var(--text-light);font-size:14px;line-height:1.8">
+        ⚠️ 呢份卷係舊版本交嘅（未儲存逐題作答紀錄），所以睇唔到佢揀咗邊個答案。<br>
+        由 <strong>2026-11-16</strong> 之後交嘅卷，全部都可以喺呢度睇到逐題對錯。
+      </div>`;
+    } else {
+      body += `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap">
+        <label style="display:flex;align-items:center;gap:6px;font-size:13.5px;cursor:pointer">
+          <input type="checkbox" id="rdOnlyWrong" onchange="rdApplyFilter()" style="width:16px;height:16px"> 只顯示答錯題目
+        </label>
+        <span style="font-size:13px;color:var(--text-light)">共 ${details.length} 題，答錯 ${wrongCount} 題</span>
+      </div>`;
+
+      for (const d of details) {
+        const ok = !!d.isCorrect;
+        const ua = (d.userAnswer === null || d.userAnswer === undefined || d.userAnswer === '') ? null : Number(d.userAnswer);
+        let opts = '';
+        (d.options || []).forEach((opt, i) => {
+          const isCorrectOpt = i === Number(d.correctAnswer);
+          const isUserOpt = ua !== null && i === ua;
+          let bg = 'transparent', fg = 'var(--text)', mark = '';
+          if (isCorrectOpt) { bg = '#e8f5e9'; fg = '#146c3a'; mark = ' <strong>✓ 正確答案</strong>'; }
+          if (isUserOpt && !isCorrectOpt) { bg = '#fdeaea'; fg = '#a51d1d'; mark = ' <strong>✗ 佢揀咗呢個</strong>'; }
+          if (isUserOpt && isCorrectOpt) { mark = ' <strong>✓ 佢答對</strong>'; }
+          opts += `<div style="background:${bg};color:${fg};border-radius:8px;padding:6px 10px;margin:4px 0;font-size:14px;white-space:pre-wrap">${esc(opt)}${mark}</div>`;
+        });
+        if (ua === null) {
+          opts += `<div style="color:#a51d1d;font-size:13.5px;padding:4px 10px">（呢題冇作答）</div>`;
+        }
+        body += `<div data-ok="${ok ? 1 : 0}" style="border-left:4px solid ${ok ? '#1a8a4f' : '#d12b2b'};padding:10px 0 12px 12px;border-bottom:1px solid var(--border)">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <span style="font-weight:800;font-size:14px">第 ${d.questionNumber} 題</span>
+            <span style="font-size:12.5px;font-weight:800;color:${ok ? '#1a8a4f' : '#d12b2b'}">${ok ? '✓ 答對' : '✗ 答錯'}</span>
+          </div>
+          <div style="font-size:14.5px;line-height:1.6;margin-bottom:6px;white-space:pre-wrap">${esc(d.questionText)}</div>
+          ${opts}
+        </div>`;
+      }
+    }
+
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.id = 'resultDetailModal';
+    overlay.innerHTML = `<div class="modal-content" style="max-width:620px">
+      <div class="modal-header">
+        <h3>📄 ${esc(m.emp_number)} ${esc(m.emp_name)} — ${esc(m.topic_name)}</h3>
+        <button class="modal-close" onclick="closeResultDetail()">&times;</button>
+      </div>
+      <div class="modal-body">${body}</div>
+      <div class="modal-footer">
+        <button class="btn btn-sm btn-outline" onclick="closeResultDetail()">關閉</button>
+      </div>
+    </div>`;
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeResultDetail(); });
+    const old = document.getElementById('resultDetailModal');
+    if (old) old.remove();
+    document.body.appendChild(overlay);
+  } catch (e) {
+    console.error(e);
+    alert('❌ 載入試卷詳情失敗，請重試');
+  }
+}
+
+function rdApplyFilter() {
+  const cb = document.getElementById('rdOnlyWrong');
+  if (!cb) return;
+  const onlyWrong = cb.checked;
+  document.querySelectorAll('#resultDetailModal [data-ok]').forEach(el => {
+    el.style.display = (onlyWrong && el.getAttribute('data-ok') === '1') ? 'none' : '';
+  });
+}
+
+function closeResultDetail() {
+  const el = document.getElementById('resultDetailModal');
+  if (el) el.remove();
 }
 
 async function deleteResult(rid, empNumber, empName, submittedAt) {
