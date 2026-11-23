@@ -1697,6 +1697,19 @@ app.post('/api/admin/questions/reseed', authRequired('admin'), requirePermission
         results.push({ topicId: tid, type, count: data.length });
       }
     }
+    // 2026-11-23：記錄邊個 admin、幾時撳過「從檔案重新載入」，方便日後追查題庫被還原
+    // 獨立 key，唔塞入題庫／成績；失敗只 log，唔影響 reseed 本身。
+    try {
+      const actor = (req.session && req.session.username) || 'unknown';
+      const at = new Date().toISOString();
+      const log = await loadJSON('reseed_audit_log.json', []);
+      log.push({ at, actor, results });
+      if (log.length > 200) log.splice(0, log.length - 200);
+      await saveJSON('reseed_audit_log.json', log);
+      console.log(`[reseed] actor=${actor} at=${at} files=${results.length}`);
+    } catch (e) {
+      console.error('[reseed] audit log failed:', e && e.message);
+    }
     res.json({ success: true, message: 'Re-seeded from local files', results });
   } catch (e) {
     console.error('Reseed failed:', e);

@@ -1,271 +1,282 @@
 [
   {
-    "question": "意外的定義是什麼？\nI. 意外是一宗或一連串沒有計劃的事件，而引致受傷、職業病，或引致設備或財物損毀，或令環境受到損害的事件。\nII. 意外是一宗或一連串沒有計劃的事件，而引致死亡、受傷、職業病，或引致設備，或令環境受到損害的事件。\nIII. 意外是一宗或一連串沒有計劃的事件，而引致死亡、受傷、職業病，或引致設備或財物損毀，或令環境受到損害的事件。\nIV. 意外是一連串沒有計劃的事件，而引致死亡、受傷、職業病， 或引致設備或財物損毀，或令環境受到損害的事件。",
+    "question": "《職業安全及健康條例》於何時開始實施？\nWhen did the Occupational Safety and Health Ordinance come into operation?",
     "options": [
-      "意外是一宗或一連串沒有計劃的事件，而引致受傷、職業病，或引致設備或財物損毀，或令環境受到損害的事件。",
-      "意外是一宗或一連串沒有計劃的事件，而引致死亡、受傷、職業病，或引致設備，或令環境受到損害的事件。",
-      "意外是一宗或一連串沒有計劃的事件，而引致死亡、受傷、職業病，或引致設備或財物損毀，或令環境受到損害的事件。",
-      "意外是一連串沒有計劃的事件，而引致死亡、受傷、職業病， 或引致設備或財物損毀，或令環境受到損害的事件。"
+      "1995年5月23日 (23 May 1995)",
+      "1997年5月23日 (23 May 1997)",
+      "1997年7月1日 (1 July 1997)",
+      "2000年1月1日 (1 January 2000)"
     ],
-    "correct": 2
+    "correct": 1
   },
   {
-    "question": "公司選用全身式吊帶（又稱降落傘式安全帶）是因為以下甚麼理由？\nI. 滅蟲行業的要求\nII. 價錢較平\nIII. 付合ISO要求\nIV. 付合管理公司要求",
+    "question": "以下哪項不屬於「意外的成因」？\nWhich of the following is NOT a cause of accidents?",
     "options": [
-      "I+III",
-      "II+III+IV",
-      "以上皆是",
-      "以上皆不是"
+      "缺乏管理層的控制 (Inadequate control by management)",
+      "不適當的工作程序 (Improper working procedures)",
+      "不安全環境 (Unsafe environment)",
+      "工作台或棚架倒塌 (Toppled working platform or scaffold)"
     ],
     "correct": 3
   },
   {
-    "question": "如火警在狹窄及空氣不流通的地方發生時，我們不可以選用那種滅火筒？\nI. 水劑滅火筒\nII. 二氧化碳滅火筒\nIII. 乾粉滅火筒\nIV. 泡沫式滅火筒",
+    "question": "以下哪項屬於「僱員」在預防意外方面的責任？\nWhich of the following is a responsibility of employees in preventing accidents?",
     "options": [
-      "水劑滅火筒",
-      "二氧化碳滅火筒",
-      "乾粉滅火筒",
-      "泡沫式滅火筒"
+      "照顧工作地點中他人的安全健康 (Take care of the safety and health of persons at the workplace)",
+      "確保處所及進出途徑的安全 (Ensure the premises and means of access are safe)",
+      "提供安全培訓及良好工地管理 (Provide safety training and maintain good site housekeeping)提供安全培訓及良好工地管理 (Provide safety training and maintain good site housekeeping)",
+      "實行工作許可證及安全培訓制度 (Implement permit-to-work and safety training systems)"
     ],
-    "correct": 1
+    "correct": 0
   },
   {
-    "question": "處理化學品後洗手，可預防患上下列甚麼病？",
+    "question": "以下哪項屬於「不安全行為」？\nWhich of the following is an \"Unsafe Act\"?",
     "options": [
-      "甲類肝炎",
-      "前臂痙攣",
-      "皮膚炎",
-      "支氣管炎"
+      "在工場內佩戴指定的個人防護設備 (Wear the required personal protective equipment)",
+      "以安全方法搬運及放置物件 (Handle and place materials by a safe method)",
+      "未經足夠訓練而擅自開動機器 (Operate a machine without sufficient training)",
+      "使用前檢查梯子並作定期檢查 (Examine the ladder before use and inspect it regularly)"
     ],
     "correct": 2
   },
   {
-    "question": "使用直梯時，其底部與高度須保持的擺放斜度比例是？\nI. 1：3\nII. 1：4\nIII. 1：5\nIV. 1：6",
+    "question": "公司對在竹棚架上工作的規定是什麼？\nWhat is the company rule on working on bamboo scaffolds?",
     "options": [
-      "1：3",
-      "1：4",
-      "1：5",
-      "1：6"
+      "持有平安卡即可在棚架工作 (Allowed once the worker holds a safety card)",
+      "不准許，除非有額外保險涵蓋 (Not allowed, except specific insurance is covered)",
+      "在 2 米以下棚架工作可獲豁免 (Exempted for scaffold work below 2 metres)",
+      "由主管簽發工作許可證即可 (Allowed with a permit to work signed by a supervisor)"
     ],
     "correct": 1
   },
   {
-    "question": "在多少米以上的地方工作就應使用適當工作台呢？",
+    "question": "上落梯子時的正確做法是？\nWhat is the correct practice when climbing up or down a ladder?",
     "options": [
-      "1.5米",
-      "2米",
-      "2.5米",
-      "3米"
+      "手持輕便工具上落，保持兩點接觸 (Carry light tools and maintain two-point contact)",
+      "背向梯子下落，方便觀察地面環境 (Descend facing away from the ladder to watch the ground)",
+      "面向梯子、三點接觸，切勿持重物 (Face the ladder, maintain three-point contact and avoid heavy objects)",
+      "附近有用電裝置時改用金屬梯子 (Use a metal ladder when electrical installations are nearby)"
     ],
-    "correct": 1
+    "correct": 2
   },
   {
-    "question": "安全帶最適當的扣法是？\nI. 低掛低用\nII. 高掛高用\nIII. 低掛高用\nIV. 高掛低用",
+    "question": "使用安全帶前，應先考慮什麼？\nWhat should be considered before using a safety harness?",
     "options": [
-      "低掛低用",
-      "高掛高用",
-      "低掛高用",
-      "高掛低用"
+      "安全帶是否扣在低於腰部的位置 (Whether the harness is anchored below the user waist)",
+      "是否選用腰帶式以減低腰部傷害 (Whether a waist belt is chosen to reduce waist injury)",
+      "全身式吊帶的顏色是否足夠鮮色 (Whether the full body harness is brightly coloured)",
+      "有沒有合適的繫穩物及獨立救生繩 (Whether suitable anchorage and independent lifeline are available)"
     ],
     "correct": 3
   },
   {
-    "question": "在普通滅蟲治理途中，客人要求您出去竹棚噴外牆(可直接由窗出去)，客人是可以用廣東話溝通，客人告訴你與公司溝通好額外加一千元的，您會怎樣做？\nI. 返回車輛拿取安全帶、獨立救生繩及放墮裝置去竹棚完成完工作。\nII. 檢查竹栅是否穩固，然後出去竹棚工作。\nIII. 致電公司確認是否可多收一千元，如是的話即出去竹棚完成完工作",
+    "question": "以下哪項不是防火預防措施？\nWhich of the following is NOT a fire preventive measure?",
     "options": [
-      "I+II",
-      "II+III",
-      "I+II+III",
-      "以上皆不是"
+      "燃燒需要燃料、空氣和熱源 (Combustion requires fuel, air and a heat source)",
+      "小心使用產生火花的機械 (Be careful with machines generating sparks or heat)",
+      "防煙門應時常保持關閉 (Smoke doors should be closed at all times)",
+      "時常保持工作地方整潔 (Keep the workplace clear and tidy at all times)"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "「體力處理操作」在《職業安全及健康規例》下的定義是？\nWhat is the definition of a \"manual handling operation\" under the Occupational Safety and Health Regulation?",
+    "options": [
+      "提舉超過 50 公斤的負荷物 (Lifting loads over 50 kg)",
+      "按《建築地盤（安全）規例》搬運 (Site transport under the Construction Sites (Safety) Regulations)",
+      "以機械輔助設備運載負荷物 (Moving loads with mechanical aids)",
+      "用手、臂或身體動作移動負荷物 (A load moved or supported by hands, arms or bodily effort)"
     ],
     "correct": 3
   },
   {
-    "question": "以下那項不是在治理老鼠過程中正確的方法？\nI. 工作時必須戴手套口罩\nII. 不可直接接觸老鼠身體\nIII. 把老鼠屍體即時棄掉\nIV. 工作後立即徹底洗手\nV. 為了保障僱員安全， 政府設立了甚麼條例並於一九九七年五月二十三日實施。\nVI. 職業保障健康條例\nVII. 職業意外安全及健康條例\nVIII. 職業保障安全條例",
+    "question": "以下哪項是正確的提舉姿勢？\nWhich of the following is the correct lifting posture?",
     "options": [
-      "工作時必須戴手套口罩",
-      "不可直接接觸老鼠身體",
-      "把老鼠屍體即時棄掉",
-      "工作後立即徹底洗手"
-    ],
-    "correct": 2
-  },
-  {
-    "question": "煙蛋應在治理位置的那裡開始燃點？",
-    "options": [
-      "中間",
-      "最盡頭",
-      "出入口位置",
-      "隨意"
-    ],
-    "correct": 1
-  },
-  {
-    "question": "以下那不是錯誤處理化學品會帶來的潛在危險？\nI. 引致火警\nII. 引致身體腰部受傷\nIII. 濺起腐蝕性或有毒的液體\nIV. 引致受傷、潰瘍、中毒，甚至死亡",
-    "options": [
-      "引致火警",
-      "引致身體腰部受傷",
-      "濺起腐蝕性或有毒的液體",
-      "引致受傷、潰瘍、中毒，甚至死亡"
-    ],
-    "correct": 1
-  },
-  {
-    "question": "公司車輛中的滅火筒是甚麼類型？",
-    "options": [
-      "乾粉式",
-      "水式",
-      "二氧化碳氣",
-      "泡沫式滅火筒"
+      "物件貼近身體，用腿力站起，腰挺直 (Hold the load close, rise with the legs, back straight)",
+      "物件遠離身體，用腿力慢慢站起 (Keep the load away, rise slowly with the legs)",
+      "物件貼近身體，用腰力快速站起 (Hold the load close, rise quickly using the back)",
+      "物件貼近身體，邊扭腰邊搬運 (Hold the load close and twist the waist while carrying)"
     ],
     "correct": 0
   },
   {
-    "question": "公司不選用二氧化碳滅火筒是基於以下甚麼主要原因：",
+    "question": "化學品危險性分為七大類，以下哪項不在其中？\nChemicals are classified into seven categories. Which of the following is NOT one of them?",
     "options": [
-      "ISO的要求",
-      "價錢較高",
-      "會導致使用者窒息",
-      "未能夠隔絕所有的火源"
+      "腐蝕性 (Corrosive)",
+      "爆炸性 (Explosive)",
+      "放射性 (Radioactive)",
+      "助燃 (Oxidizing)"
     ],
     "correct": 2
   },
   {
-    "question": "致電公司確認是否可多收一千元，如是的話即出去竹棚完成完工作",
+    "question": "危險物質最主要透過下列哪組途徑進入身體？\nWhat are the major routes of entry of dangerous substances into the human body?",
     "options": [
-      "I+II",
-      "II+III",
-      "I+II+III",
-      "以上皆不是"
+      "提舉、放下及搬運 (Lifting, lowering and carrying)",
+      "著火、爆炸及中毒 (Fire, explosion and intoxication)",
+      "腐蝕性、爆炸性及助燃 (Corrosive, explosive and oxidizing)",
+      "吞食、身體接觸及吸入 (Ingestion, skin absorption and inhalation)"
     ],
     "correct": 3
   },
   {
-    "question": "化學品標籤必須具備以下那項？I. 危險分類的符號II. 化學名稱III. 危險情況的指示IV. 化學品的成份V. 需採取的安全措施",
+    "question": "防治蟲鼠人員工作時可能面對的安全及健康危害包括哪些？\nWhat safety and health hazards may pest control operators face at work?",
     "options": [
-      "I+II+III+V",
-      "II+III+IV+V",
-      "I+II+IV+V",
-      "以上皆是"
+      "蟲鼠襲擊、吸入除害劑、感染疾病 (Pest attack, intake of pesticides, contraction of diseases)",
+      "蟲鼠襲擊、吸入除害劑、急性中毒 (Pest attack, intake of pesticides, acute poisoning)",
+      "蟲鼠襲擊、皮膚灼傷、感染疾病 (Pest attack, skin burns, contraction of diseases)",
+      "高空下墜、吸入除害劑、感染疾病 (Falling from height, intake of pesticides, contraction of diseases)"
     ],
     "correct": 0
   },
   {
-    "question": "請嘗試列出最少一個在高空工作潛在甚麼危險，及我們不能在竹棚架上工作的原因。",
+    "question": "消滅黃蜂時的個人防護及衣着要求是？\nWhat PPE and clothing are required for wasp disinfestation?",
     "options": [
-      "工 作 台 或 棚 架 倒 塌 引 致 工 人 下 墜",
-      "工 人 從 工 作 台 、 棚 架 或 其 他 高 空 作 業 位 置 跌 下",
-      "因保險不包括在竹棚架上工作"
+      "穿反光衣、N95 口罩及全套保護衣 (Wear a reflective vest, N95 mask and full protective clothing)",
+      "穿淺色長袖衣物、橡膠手套及水靴 (Wear light-coloured long sleeves, rubber gloves and boots)",
+      "穿鬆身厚長袖罩衣、戴手套及頭罩 (Wear thick loose long-sleeved overalls, gloves and a veil)",
+      "穿鮮色有圖案衣物並塗抹香水 (Wear brightly coloured patterned clothing and apply perfume)"
     ],
     "correct": 2
   },
   {
-    "question": "因應上級或專貴客戶指示突發性情況下有一些高風險工作，如沒有任何保護裝備我們要如何處理？",
+    "question": "進行熱霧 (Hot fog) 或煙蛋治理時，以下哪項是必須做的？\nWhich of the following is mandatory for Hot fog or smoke generator treatments?",
     "options": [
-      "A.   不顧一切先為客人解決問題因我們是專業的。",
-      "B.   在可能情況下沒有保護裝備應該可以如常處理，因為我們是專業的。",
-      "C.   拍下真實情況並通知公司，作好一切保護及裝備後才能開始工作。",
-      "D.   上司及客人永遠是對的，沒有議價空間照做吧。"
-    ],
-    "correct": 2
-  },
-  {
-    "question": "在治理中如何正確使用霧化器(Turbo)的方法？\nI. 觀察後，直接調大風速盡量使BKU覆蓋全屋。\nII. 先把電線佈滿全屋，務求不用來回多次減低意外及出錯機會。\nIII. 先想想才行動，控制風力及藥水份量，機身不要撞到客物件及裝飾。\nIV. 檢查背帶是否穩固，控制風力及藥水量，風向不穩固的物品噴灑。",
-    "options": [
-      "觀察後，直接調大風速盡量使BKU覆蓋全屋。",
-      "先把電線佈滿全屋，務求不用來回多次減低意外及出錯機會。",
-      "先想想才行動，控制風力及藥水份量，機身不要撞到客物件及裝飾。"
-    ],
-    "correct": 2
-  },
-  {
-    "question": "根據公司指引我們不能在竹棚工作原因何在？\nI. 沒有正式訓練\nII. 因保險不包括這工作，我們得不到任何保障\nIII. 要收取額外費才做\nIV. 因怕大家畏高，可嘗試但不建議",
-    "options": [
-      "沒有正式訓練",
-      "因保險不包括這工作，我們得不到任何保障",
-      "要收取額外費才做",
-      "因怕大家畏高，可嘗試但不建議"
-    ],
-    "correct": 1
-  },
-  {
-    "question": "生火要有三種基本元素請選出最正確答案？\nI. 燃料、空氣和熱源\nII. 禾稈草、木棒、乾燥地方\nIII. 電油、打火機、紙碎屑\nIV. 助燃劑、火柴、通爽地方",
-    "options": [
-      "燃料、空氣和熱源",
-      "禾稈草、木棒、乾燥地方",
-      "電油、打火機、紙碎屑",
-      "助燃劑、火柴、通爽地方"
+      "攜帶滅火筒並戴上 N95 或豬咀口罩 (Carry a fire extinguisher and wear an N95 or filter mask)",
+      "煙蛋放煲墊上並由門口開始燃點 (Place generators on anti-heat mats and fire them from the entrance)",
+      "在大倉工作時穿反光衣及安全鞋 (Wear a reflective vest and safety shoes in a warehouse)",
+      "回收已用煙蛋時可除下 N95 口罩 (Remove the N95 mask when collecting used generators)"
     ],
     "correct": 0
   },
   {
-    "question": "化學品標籤必須具備以下那項？",
+    "question": "蜂巢在高處時的正確做法是？\nWhat is required when a wasp nest is at a high level?",
     "options": [
-      "I+II+III+V",
-      "II+III+IV+V",
-      "I+II+IV+V",
-      "以上皆是"
-    ],
-    "correct": 0
-  },
-  {
-    "question": "因應上級或客戶一些不清晰指示，我們可能會有一些高風險工作產生，如沒有任何保護裝備我們要如何處理？",
-    "options": [
-      "A.   不顧一切先為客人解決問題因我們是專業的。",
-      "B.   在可能情況下沒有保護裝備應該可以如常處理，因為我們是專業的。",
-      "C.   拍下真實情況並通知公司，作好一切保護及裝備後才能開始工作。",
-      "D.   上司及客人永遠是對的，沒有議價空間照做吧。"
-    ],
-    "correct": 2
-  },
-  {
-    "question": "放置煙霧器(煙蛋)或熱霧化(Hot fogger)治理過程中有那些地方必須注意？\nI. 必須戴上N95口罩\nII. 通知在場人仕及管理處打開窗户\nIII. 由最盡頭位置開始燃點煙霧器(煙蛋)或熱霧化\nIV. 在門外張貼煙燻滅蟲進行中的告示及附上MSDS\nV. 確保煙燻進行時沒有任何人或寵物在場",
-    "options": [
-      "A. I+II+III+IV",
-      "B. II+III+IV+V",
-      "C. I+III+IV+V",
-      "D 以上皆是"
-    ],
-    "correct": 2
-  },
-  {
-    "question": "蜂巢拆除治理進行前有甚麽地方需留意及注意事項，找出合適答案？",
-    "options": [
-      "A.  I+II+II",
-      "B.  II+III+IV",
-      "C.  I+II+III",
-      "D. 以上皆是"
+      "不透氣環境使用 FNK 氣罐 (Use the FNK can in a poorly ventilated area)",
+      "租用有 Form 4 的合規格升降台車 (Rent a compliant lifting platform with Form 4)",
+      "接駁短梯作長梯以觸及蜂巢 (Join short ladders to reach the high nest)",
+      "租用有 Form 5 的合規格升降台車 (Rent a compliant lifting platform with Form 5)"
     ],
     "correct": 3
   },
   {
-    "question": "請列出白蟻药水治理小心的事項。(四個或以上) 4分",
+    "question": "治理期間對拍擋（隊員）的正確做法是？\nWhat is the correct practice regarding your teammate during treatment?",
     "options": [
-      "先想想才行動，小心客人的木器已被破壞有下墜危險",
-      "檢查電鑽電線接駁良好，以免漏電，使用電鑽時雙手不可濕， 以免觸電",
-      "留意客人電線鋪設，以免破壞導致觸電，工作時注意身體姿勢， 保持腰部挺直。",
-      "石屎面治理時要留意地盤各種危險， 尊守安全規則",
-      "工作時要多角度留意四周環境"
+      "讓拍擋先回公司車取滅火筒 (Send the teammate back to the van for the extinguisher)",
+      "安排拍擋到其他樓層同步施工 (Assign the teammate to work on another floor)",
+      "不要讓拍擋離開自己視線範圍 (Do not let the teammate go out of your sight)",
+      "工作完成後再與拍擋會合 (Meet up with the teammate after the job is completed)"
     ],
-    "correct": 4
+    "correct": 2
   },
   {
-    "question": "工作期間如何界定為不安全行為？",
+    "question": "以下哪項不是公司車輛應有的裝備？\nWhich of the following is NOT standard equipment on a company van?",
     "options": [
-      "巳穿著未完善的個人防護設備",
-      "使用安全工具或機器",
-      "以安全方法搬運或放置物件及工具",
-      "工友在午膳期間飲水"
+      "全套 MSDS 及急救箱 (Full set of MSDS and a First Aid Box)",
+      "二氧化碳滅火筒及煙蛋 (A CO2 extinguisher and smoke generators)",
+      "手套、口罩、N95 口罩及反光衣 (Gloves, face mask, N95 mask and reflective cloth)",
+      "一桶飲用水及一桶清水 (A drum of drinking water and a drum of water)"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "工作地點的意外會帶來哪些開支？\nWhat costs do workplace accidents incur?",
+    "options": [
+      "設備或財物損毀及環境損害 (Equipment or property damage and damage to the environment)",
+      "民事申索、工地管理及工作許可證 (Civil claims, site housekeeping and permit to work)",
+      "停工、保險索償、醫療和復康開支 (Work stoppages, insurance claims, medical and rehabilitation costs)",
+      "保險索償、安全培訓及防護裝備 (Insurance claims, safety training and protective equipment)"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "以下哪項屬於「不安全環境」？\nWhich of the following is an \"Unsafe Working Environment\"?",
+    "options": [
+      "樓邊及高空工作台缺乏圍欄 (Floor edges and working platforms without fencing)",
+      "樓邊及高空工作台已加設圍欄 (Floor edges and working platforms fitted with fencing)",
+      "進出口通道已清理及保持暢通 (Access and egress cleared and kept unobstructed)",
+      "工具定期檢查並適用於該工作 (Tools inspected regularly and suitable for the work)"
     ],
     "correct": 0
   },
   {
-    "question": "如火警在紙品、易燃液體及電源地方發生時，我們可以選用那種滅火筒較合適？\nI. 水劑滅火筒\nII. 二氧化碳滅火筒\nIII. 乾粉滅火筒\nIV. 泡沫式滅火筒",
+    "question": "僱主在預防意外方面應提供什麼？\nWhat should an employer provide to prevent accidents?",
     "options": [
-      "水劑滅火筒",
-      "二氧化碳滅火筒",
-      "乾粉滅火筒",
-      "泡沫式滅火筒"
+      "防護裝備及安全培訓，環境由佔用人負責 (Protective equipment and training, with the occupier handling the workplace)",
+      "安全工作環境及裝備，培訓由員工自費 (A safe workplace and equipment, with self-funded training)",
+      "安全培訓及工作許可證，不提供防護裝備 (Safety training and permit to work, without protective equipment)",
+      "安全工作環境、防護裝備及安全培訓 (A safe workplace, protective equipment and safety training)"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "處所佔用人有責任確保下列哪項安全？\nWhat must the occupier of premises ensure is safe?",
+    "options": [
+      "處所及進出途徑，不包括存放的物質 (The premises and access / egress, excluding stored substances)",
+      "處所、進出途徑及存放的作業裝置或物質 (The premises, access / egress, and plant or substances kept there)",
+      "限於直接僱用員工的工作位置 (Only the work positions of directly employed staff)",
+      "限於建築地盤的棚架及工作台 (Only scaffolds and platforms on construction sites)"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "高空工作的潛在危險包括什麼？\nWhat are the potential hazards of working at height?",
+    "options": [
+      "工作台或棚架倒塌引致工人下墜 (Workers falling from a toppled working platform or scaffold)",
+      "工作台或棚架倒塌引致工人中毒 (Workers poisoned by a toppled working platform)",
+      "工人從地面通道被吊重機撞倒 (Workers struck by a hoist while on a ground passageway)",
+      "工人在 2 米或以上因通風不妥中暑 (Heat stroke above 2 metres due to poor ventilation)"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "以梯子作為上落高空工作場地的通道時，有什麼要求？\nWhen a ladder is used for access to a workplace at height, what is required?",
+    "options": [
+      "梯頂高出平台 0.5 米，斜度 75° (Ladder top 0.5 metre above the landing, gradient 75 degrees)",
+      "梯頂高出平台 1 米，斜度 60° (Ladder top 1 metre above the landing, gradient 60 degrees)",
+      "梯頂高出平台 1 米，斜度 75° (Ladder top 1 metre above the landing, gradient 75 degrees)",
+      "梯頂高出平台 1 米，按 1:4 斜度 (Ladder top 1 metre above the landing, at a 1:4 gradient)"
     ],
     "correct": 2
+  },
+  {
+    "question": "以下哪項是體力處理操作的正確預防措施？\nWhich of the following is a correct preventive measure for manual handling operations?",
+    "options": [
+      "做熱身運動，並突然加快動作速度 (Warm up, then suddenly increase the speed of movement)",
+      "做熱身運動，必要時找人協助或用機械 (Warm up; seek assistance or use mechanical aids when necessary)",
+      "評估貨件重量後，扭動上身搬運 (Estimate the load weight, then twist the upper body)",
+      "戴手套及安全靴，略去評估貨件重量 (Wear gloves and safety boots without estimating the load weight)"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "化學品標籤必須具備的資料不包括以下哪項？\nWhich of the following is NOT essential information on a chemical label?",
+    "options": [
+      "危險分類符號 (Danger classification symbol)",
+      "化學品名稱 (Chemical name)",
+      "危險情況及安全措施 (Particular risks and safety precautions)",
+      "安全操作程序 (Safe working procedures)"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "工作前如有傷口、以及出現病徵時應如何處理？\nHow should wounds before pest disinfestation work and symptoms of illness be handled?",
+    "options": [
+      "傷口用防水消毒敷料覆蓋；出現病徵立即求醫並告知工作性質 (Cover wounds with waterproof sterilized dressing; seek medical advice promptly and state the nature of work)",
+      "傷口用普通膠布覆蓋；出現病徵立即求醫並告知工作性質 (Cover wounds with ordinary adhesive tape; seek medical advice promptly and state the nature of work)",
+      "傷口用防水消毒敷料覆蓋；出現病徵休息一天後才求醫 (Cover wounds with waterproof sterilized dressing; rest for a day before seeking medical advice)",
+      "口用防水消毒敷料覆蓋；出現病徵告知家人並繼續工作 (Cover wounds with waterproof sterilized dressing; inform family and continue working)"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "使用 Turbo（冷霧化）治理時，以下哪項是需要留意的事項？\nWhich of the following is a reminder for Turbo (cold fogging) treatments?",
+    "options": [
+      "檢查背帶穩固；如有漏水應加大藥水量 (Ensure the belt is secure; increase the solution volume if leakage occurs)",
+      "檢查背帶穩固；如有漏水要小心觸電 (Ensure the belt is secure; beware of electric shock if leakage occurs)",
+      "控制風力及藥水量；電線沿通道中央擺放 (Control wind and solution volume; lay the wire along the middle of the passage)",
+      "機身避免撞到客物件；沿用上次風向設定 (Keep the machine off client items; reuse the previous wind direction setting)"
+    ],
+    "correct": 1
   }
 ]

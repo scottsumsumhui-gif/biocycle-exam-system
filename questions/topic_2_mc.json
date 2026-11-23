@@ -1,162 +1,126 @@
 [
   {
-    "question": "Final Blox此藥餌對大鼠及小鼠也有效可作戶外投放，牠只需吃餌多少次便可致死？",
+    "question": "Biocycle所採用的Final Blox(腊粒) 康特堡有甚麼特點？\nWhat are the features of the Final Blox (wax block) Contrac used by Biocycle?\n\nI.它是第三代抗凝血劑\nIt is a third-generation anticoagulant\n\nII.抗紋設計配合老鼠進食喜好\nIts anti-strike design matches rodents' feeding preferences\n\nIII.含染色及螢光劑使鼠糞便容易被追查\nIt contains dye and fluorescent agent so rodent droppings can be easily traced\n\n\nIV.在嚴重鼠患的情況下，使用不同顏色藥餌可有助辦別治理效果\nIn severe infestations, using different coloured baits helps distinguish treatment effect",
     "options": [
-      "A. 1次",
-      "B. 2次",
-      "C. 3次",
-      "D. 4次"
-    ],
-    "correct": 0
-  },
-  {
-    "question": "Biocycle所採用的Final Blox(腊粒) 康特堡有甚麼特點？",
-    "options": [
-      "A. I+II+III",
-      "B. I+II+IV",
-      "C. I+III+IV",
-      "D. II+III+IV"
+      "I+II+III",
+      "I+II+IV",
+      "I+III+IV",
+      "II+III+IV"
     ],
     "correct": 3
   },
   {
-    "question": "保而剋全效滅蟲劑(BKU)噴灑後，效力可長達多久？",
+    "question": "保而剋全效滅蟲劑(BKU)噴灑後，效力可長達多久？\nAfter spraying BioKill Universal Insecticide (BKU), how long does its effect last?",
     "options": [
-      "A. 一星期",
-      "B. 兩星期",
-      "C. 四星期",
-      "D. 十二星期"
+      "一星期 (One week)",
+      "兩星期 (Two weeks)",
+      "四星期 (Four weeks)",
+      "十二星期  (Twelve weeks)"
     ],
     "correct": 2
   },
   {
-    "question": "保而剋持久強效滅蟲劑(BKL)特別適用於那些位置？",
+    "question": "保而剋環保老鼠膠內中間位置擺放的膠粒狀東西它的主要用途是？\nWhat is the main purpose of the granular object placed in the centre of BioKill's eco-friendly rodent glue board?",
     "options": [
-      "A. 乾燥、冇害蟲地方作防禦",
-      "B. 潮濕、害蟲滋擾及骯髒的地方及室外",
-      "C. 潮濕、發霉位置",
-      "D. 任何地方及位置也可，因人畜安全。"
+      "能釋放氣味吸引老鼠走近  (Releases an odour to attract rats)",
+      "防止老鼠膠黏貼一起 (Prevents the glue board from sticking to itself)",
+      "夜晚會發出微光吸引老鼠走近  (Emits faint light at night to attract rats)",
+      "設計上需要沒實制用途  (No practical purpose; purely design requirement)"
     ],
     "correct": 1
   },
   {
-    "question": "保而剋環保老鼠膠內中間位置擺放的膠粒狀東西它的主要用途是？",
+    "question": "作為一個專業的防治蟲害人員，應要有良好的操作習慣請選出合適答案？\nAs a professional pest control operator, you should have good working habits. Choose the correct answer.\n\nI. 以小心及負責的態度 \nWith a careful and responsible attitude\n\nII. 注意工業安全（對藥品要了解）\nPay attention to industrial safety (understand the products)\n\nIII. 注意環境保護\nPay attention to environmental protection\n\nIV. 注意公眾安全\nPay attention to public safety",
     "options": [
-      "A. 能釋放氣味吸引老鼠走近",
-      "B. 防止老鼠膠黏貼一起",
-      "C. 夜晚會發出微光吸引老鼠走近",
-      "D. 設計上需要沒實制用途"
+      "I+II",
+      "II+III",
+      "II+IV",
+      "以上皆是 (All of the above)"
     ],
-    "correct": 1
+    "correct": 3
   },
   {
-    "question": "選用不同劑型藥物時要考慮甚麼？",
+    "question": "以下那一項是不常規殺蟲劑的作用方式？\nWhich of the following is NOT a conventional mode of action of insecticides?",
     "options": [
-      "A. I+II+III+IV",
-      "B. I+II+IV+V",
-      "C. I+III+IV+V",
-      "D. 以上皆是"
+      "消化中毒  (Stomach poisoning)",
+      "燻蒸中毒 (Fumigation poisoning)",
+      "觸殺中毒 (Contact poisoning)",
+      "感染式中毒 (Infective poisoning)"
     ],
-    "correct": 1
+    "correct": 3
   },
   {
-    "question": "作為一個專業的防治蟲害人員，應要有良好的操作習慣請選出合適答案？\nI. 以小心及負責的態度\nII. 注意工業安全（對藥品要了解）\nIII. 注意環境保護\nIV. 注意公眾安全",
+    "question": "全效滅蟲劑(BKU) 是用甚麼殺蟲方式殺滅害蟲？\nWhat mode of action does BioKill Universal Insecticide (BKU) use to kill pests?",
     "options": [
-      "A.  I+II",
-      "B.  II+III",
-      "C.  II+IV",
-      "D. 以上皆不是"
+      "觸殺中毒 (Contact poisoning)",
+      "消化中毒 (Stomach poisoning)",
+      "燻蒸中毒 (Fumigation poisoning)",
+      "感染式中毒 (Infective poisoning)"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "保而剋產品中的全效滅蟲劑與持久強效滅蟲劑的最大分別是甚麼？\nWhat is the biggest difference between BioKill Universal Insecticide and BioKill Long-Lasting Extra Insecticide?",
+    "options": [
+      "持久強效滅蟲劑特有的微膠囊能定期釋放有效殺蟲成份  (The Long-Lasting Extra's unique microcapsule technology periodically releases active ingredients)",
+      "只有全效滅蟲劑可廣泛應用於住宅、辦公室、工廠、食肆、醫院、動物園、植物Universal can be widely applied to residences, offices, factories, restaurants, hospitals, zoos, plants)",
+      "持久強效滅蟲劑可應用於溫血動物的用品和四周等地方  (Long-Lasting Extra can be applied to warm-blooded animals' belongings and surroundings)",
+      "沒有， 兩者也可用於Hand pump， Turbo及Backpack (None; both can be used with hand pump, turbo and backpack sprayers)"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Temephos(蚊沙)在治理中如何有效地制止蚊子生長？\nHow does Temephos effectively prevent mosquito growth in treatment?",
+    "options": [
+      "有效地殺滅蚊成蟲。  (Effectively kills adult mosquitoes.)",
+      "有效地吸收水中氧分。 (Effectively absorbs oxygen in water.)",
+      "有效地制止蚊幼蟲成長，阻斷成長週期。  (Effectively stops mosquito larvae from growing, interrupting the life cycle.)",
+      "有效地殺滅所有飛蟲。  (Effectively kills all flying insects.)"
     ],
     "correct": 2
   },
   {
-    "question": "以下那項是常規殺蟲劑的作用方式？",
+    "question": "根據Fendona的標讖指引，主要施藥位置應在甚麽位置？According to Fendona label guidance, where should the main application sites be?",
     "options": [
-      "A. I+II+III",
-      "B.I+II",
-      "C.II+III",
-      "D.以上皆是"
+      "渠位、裂縫、持續潮濕地方 (起孱) 位置 (Drains, cracks, and persistently damp areas (where mould grows))",
+      "沙井、斜波、隱藏地方  (Sump pits, slopes, hidden places)",
+      "大範圍噴灑所有地方 (Broad-area spraying of all places)",
+      "潮濕、害蟲滋擾及骯髒的地方及室內位置 (Damp, pest-disturbed and dirty places and indoor locations)"
     ],
     "correct": 0
   },
   {
-    "question": "全效滅蟲劑(BKU) 是用甚麼殺蟲方式殺滅害蟲？",
+    "question": "為何Premise不可直接噴灑在植物表面？\nWhy must Premise not be sprayed directly on plant surfaces?",
     "options": [
-      "A.觸殺中毒",
-      "B.消化中毒",
-      "C.燻蒸中毒",
-      "D.感染式中毒"
-    ],
-    "correct": 0
-  },
-  {
-    "question": "保而剋產品中的全效滅蟲劑與持久強效滅蟲劑的最大分別是甚麼？\nI. 持久強效滅蟲劑特有的微膠囊能定期釋放有效殺蟲成份\nII. 只有全效滅蟲劑可廣泛應用於住宅、辦公室、工廠、食肆、醫院、動物園、植物\nIII. 持久強效滅蟲劑可應用於溫血動物的用品和四周等地方\nIV. 沒有， 兩者也可用於Hand pump， Turbo及Backpack",
-    "options": [
-      "持久強效滅蟲劑特有的微膠囊能定期釋放有效殺蟲成份",
-      "只有全效滅蟲劑可廣泛應用於住宅、辦公室、工廠、食肆、醫院、動物園、植物",
-      "持久強效滅蟲劑可應用於溫血動物的用品和四周等地方",
-      "沒有， 兩者也可用於Hand pump， Turbo及Backpack"
-    ],
-    "correct": 0
-  },
-  {
-    "question": "Temephos 在治理中如何有效地制止蚊子生長？",
-    "options": [
-      "有效地殺滅蚊成蟲。",
-      "有效地吸收水中氧分。",
-      "有效地制止蚊幼蟲成長，阻斷成長週期。",
-      "有效地殺滅所有飛蟲。"
+      "滲入泥土後會損害植物的根部  (It penetrates the soil and damages the plant roots)",
+      "影響植物吸收養份  (Affects the plant's nutrient absorption)",
+      "會對蜜蜂造成很大傷害  (Causes great harm to bees)",
+      "阻止植物進行光合作用  (Prevents the plant from photosynthesising)"
     ],
     "correct": 2
   },
   {
-    "question": "以下那項滅蟲產品不是屬於觸殺中毒？",
+    "question": "俗稱(曱甴三文治)是有效針對那一種類型的曱甴？The so-called 'cockroach sandwich' (gel bait between surfaces) is effective against which type of cockroach?",
     "options": [
-      "A. FendonaB. Phantom",
-      "C. 保而剋全效滅蟲劑D. 保而剋環保老鼠膠"
-    ],
-    "correct": 1
-  },
-  {
-    "question": "根據Fendona的標讖指引，主要施藥位置應在甚麽位置？",
-    "options": [
-      "A. 潮濕、害蟲滋擾及骯髒的地方及室內位置。B. 大範圍噴灑所有地方。C. 沙井、斜波、隱藏地方。",
-      "D. 渠位、裂縫、持續潮濕地方 (起孱) 位置。"
-    ],
-    "correct": 1
-  },
-  {
-    "question": "為何Premise不可直接噴灑在植物表面？",
-    "options": [
-      "滲入泥土後會損害植物的根部",
-      "影響植物吸收養份",
-      "會對蜜蜂造成很大傷害",
-      "阻止植物進行光合作用"
-    ],
-    "correct": 2
-  },
-  {
-    "question": "俗稱(曱甴三文治)是有效針對那一種類型的曱甴？",
-    "options": [
-      "美國曱甴",
-      "啡間曱甴",
-      "亞洲曱甴",
-      "德國曱甴"
+      "美國曱甴 (American cockroach)",
+      "啡間曱甴 (Brown-banded cockroach)",
+      "亞洲曱甴  (Asian cockroach)",
+      "德國曱甴 (German cockroach)"
     ],
     "correct": 0
   },
   {
-    "question": "如家中有曱甴、螞蟻、書蟲、衣魚這些害蟲；沒有詞養任何寵物，我們可以建議客人購買那種最適合的產品？",
+    "question": "如家中有曱甴、螞蟻、書蟲、衣魚這些害蟲；沒有詞養任何寵物，我們可以建議客人購買那種最適合的產品？\nIf a home has cockroaches, ants, booklice and silverfish, and there are no pets, which product would we recommend the customer buy?",
     "options": [
-      "保而剋滅蟎噴劑",
-      "保而剋全效滅蟲劑",
-      "保而剋持久強效滅蟲劑",
-      "保而剋安全消毒劑"
+      "保而剋滅蟎噴劑 BKA",
+      "保而剋全效滅蟲劑 BKU",
+      "保而剋持久強效滅蟲劑 BKL",
+      "保而剋安全消毒劑 BKS"
     ],
     "correct": 0
   },
   {
-    "question": "根據LD50的理論，請選出以下那個數字是最高毒性",
+    "question": "根據LD50的理論，請選出以下那個數字是最高毒性?\nAccording to the LD50 theory, which of the following numbers indicates the highest toxicity?",
     "options": [
       "LD50 0.022 mg/kg",
       "LD50  200 mg/kg",
@@ -166,13 +130,113 @@
     "correct": 3
   },
   {
-    "question": "老鼠藥餌盒當用作外圍控制時，我們一般會在建築物外圍約每隔多少米設置藥餌盒。",
+    "question": "老鼠藥餌盒當用作外圍控制時，我們一般會在建築物外圍約每隔多少米設置藥餌盒。\nWhen rodent bait stations are used for perimeter control, at approximately what interval (in metres) do we generally place them around the building?",
     "options": [
-      "5-10米",
-      "10-15米",
-      "15-20米",
-      "20-25米"
+      "5-10米  (5-10 m)",
+      "10-15米  (10-15 m)",
+      "15-20米  (15-20 m)",
+      "20-25米  (20-25 m)"
     ],
     "correct": 1
+  },
+  {
+    "question": "燻蒸中毒是利用藥劑有效成分的______，經害蟲的呼吸系統 - 氣門或體壁侵入蟲體內\nFumigation poisoning uses the ______ of the active ingredient to enter the pest's body through its respiratory system - spiracles or body wall.",
+    "options": [
+      "氣體 (Gas)",
+      "固體 (Solid)",
+      "泡劑  (Foam)",
+      "液體 (Liquid)"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "我們在使用Phantom 治理木蝨時，應留意那些事項？\nWhat should we pay attention to when using Phantom for bed bug treatment?\n\n\n\nI.不可直接噴灑在人可接觸位置\nMust not be sprayed directly on places accessible to people\n\nII.大範圍噴灑所有地方\n Broad-area spraying of all places\n\nIII.噴灑在床褥邊位及床架\n Spray on mattress edges and bed frame\n\nIV.噴灑在牆腳線、空隙裂縫\nSpray on skirting boards, gaps and cracks",
+    "options": [
+      "I+II+III",
+      "II+III+IV",
+      "I+III+IV",
+      "以上皆是"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "BKU喺老鼠測試嘅經口毒性LD50係\nThe oral toxicity LD50 of BKU in rat tests is",
+    "options": [
+      "> 5050 mg/kg",
+      "< 100 mg/kg",
+      "50 mg/kg",
+      "500 mg/kg"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "除害劑「慢性毒性」（Chronic toxicity）嘅染毒期限通常係？\nThe exposure duration for 'chronic toxicity' of pesticides is usually?",
+    "options": [
+      "24 小時內 (Within 24 hours)",
+      "1–2 年  (1-2 years)",
+      "1-2 個星期 (1-2 weeks)",
+      "1-2 個月  (1-2 months)"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "除害劑經皮膚滲透入體係最常見嘅中毒途徑。身體邊個部位對藥物吸收速度最快？\nPercutaneous penetration is the most common route of pesticide poisoning. Which part of the body absorbs the chemical fastest?",
+    "options": [
+      "前臂  (Forearm)",
+      "頭部與頭髮  (Head and hair)",
+      "陰囊  (Scrotum)",
+      "手掌  (Palm)"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "保而剋®全效滅蟲劑（BioKill® Universal Insecticide）嘅有效成分係?\n\nThe active ingredient of BioKill Universal Insecticide is",
+    "options": [
+      "Prallethrin 0.01%",
+      "Permethrin 0.25% w/w",
+      "Lambda-cyhalothrin 0.07%",
+      "Chlorfenapyr 24%"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "保而剋®持久強效滅蟲劑（Long Lasting Extra）嘅成分包含？\nBioKill Long-Lasting Extra contains?",
+    "options": [
+      "Permethrin 0.25%",
+      "Prallethrin 0.01% + Lambda-cyhalothrin 0.07%",
+      "d-Phenothrin 0.11%",
+      "Chlorfenapyr 24%"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "世界衛生組織（WHO）推薦除害劑毒性分類係邊一年？\nIn which year did the WHO recommend the pesticide toxicity classification?",
+    "options": [
+      "1970",
+      "1975",
+      "1980",
+      "1985"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "LD50 嘅意思係？\nThe meaning of LD50 is?",
+    "options": [
+      "使 100% 動物致死嘅藥物量  (The dose that kills 100% of animals)",
+      "半數致病嘅濃度 (The concentration that causes disease in half)",
+      "最大安全使用劑量  (The maximum safe use dose)",
+      "使某種動物 50% 致死之藥物量 (The dose that kills 50% of a given animal species)"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "表示除害劑「急性毒性」通常用邊種方式？\nAcute toxicity of pesticides is usually expressed by which method?",
+    "options": [
+      "LD50 或 LC50   (LD50 or LC50)",
+      "pH 值 (pH value)",
+      "濃度百分比  (Concentration percentage)",
+      "有效期長短  (Length of expiry)"
+    ],
+    "correct": 0
   }
 ]

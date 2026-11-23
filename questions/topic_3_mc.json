@@ -1,16 +1,16 @@
 [
   {
-    "question": "我們日常處理乾木白蟻牠們主要活動範圍是請選出合適答案？",
+    "question": "我們日常處理乾木白蟻牠們主要活動範圍是請選出合適答案？\nIn our daily treatment of drywood termites, what is their main activity range? Choose the appropriate answer.",
     "options": [
-      "枯乾樹林、叢林、木半制成品",
-      "樹中，灌木、木製雕塑、木門框及木門",
-      "濕潤木材、潮濕發霉樹木、房屋周邊外圍",
-      "樹根，木製雕塑、室內任何位置"
+      "枯乾樹林、叢林、木半制成品  (Dry forests, jungles, semi-finished wood products)",
+      "樹中，灌木、木製雕塑、木門框及木門 (Trees, shrubs, wooden sculptures, wooden door frames and wooden doors)",
+      "濕潤木材、潮濕發霉樹木、房屋周邊外圍  (Moist wood, damp mouldy trees, building perimeter)",
+      "樹根，木製雕塑、室內任何位置  (Tree roots, wooden sculptures, any indoor location)"
     ],
     "correct": 1
   },
   {
-    "question": "日常白蟻入藥治理我們所選用的鑽咀有幾多亳米？",
+    "question": "日常白蟻入藥治理我們所選用的鑽咀有幾多亳米？\nWhat diameter (in mm) drill bit do we choose for routine termite chemical treatment?",
     "options": [
       "0.3 mm",
       "1 mm",
@@ -20,321 +20,293 @@
     "correct": 3
   },
   {
-    "question": "一般處理白蟻治理時為何不建議客人使用殺蟲劑？",
+    "question": "一般處理白蟻治理時為何不建議客人使用殺蟲劑？\nWhy do we generally advise customers not to use insecticides when dealing with termites?",
     "options": [
-      "A. 實情是純商業決定可收取較高費用。",
-      "B. 一般家用殺蟲劑有濃烈氣味，會使人不適可選用(保而剋)產品。",
-      "C. 家用殺蟲劑一般含有凝聚劑，加劇白蟻攻擊及破壞。",
-      "D. 家用殺蟲劑一般含有驅趕劑，加劇白蟻擴散"
+      "實情是純商業決定可收取較高費用。   (In reality it is a pure commercial decision to charge higher fees.)",
+      "一般家用殺蟲劑有濃烈氣味，會使人不適可選用(保而剋)產品。  (Ordinary household insecticides have a strong smell that causes discomfort; BioKill products can be used instead.)",
+      "家用殺蟲劑一般含有凝聚劑，加劇白蟻攻擊及破壞。  (Household insecticides generally contain aggregating agents that intensify termite attack and damage.)",
+      "家用殺蟲劑一般含有驅趕劑，加劇白蟻擴散 (Household insecticides generally contain repellents that intensify termite spread)"
     ],
     "correct": 3
   },
   {
-    "question": "最適合白蟻生存溫度為攝氏       至       度？",
+    "question": "最適合白蟻生存溫度為攝氏至度？\nWhat is the most suitable temperature range in Celsius for termite survival?",
     "options": [
-      "攝氏三十度至四十度",
-      "攝氏負三度至三十七度",
-      "攝氏二十四度至三十五度",
-      "攝氏二十度至三十度"
+      "攝氏三十度至四十度 (30°C to 40°C)",
+      "攝氏負三度至三十七度  (-3°C to 37°C)",
+      "攝氏二十四度至三十五度 (24°C to 35°C)",
+      "攝氏二十度至三十度 (20°C to 30°C)"
     ],
     "correct": 2
   },
   {
-    "question": "蟻皇在一個白蟻群體內扮演着十分重要的角色，牠會在巢穴內協助建造一個房間用作與蟻后交配繁殖之用及在白蟻巢形成初期協助甚麼工作，請選擇合適答案？\nI. 突擊入侵者\nII. 飼育兵蟻\nIII. 飼育若蟲\nIV. 飼育蟻后",
+    "question": "蟻皇在一個白蟻群體內扮演着十分重要的角色，牠會在巢穴內協助建造一個房間用作與蟻后交配繁殖之用及在白蟻巢形成初期協助甚麼工作，請選擇合適答案？\nThe king plays a very important role in a termite colony. He helps build a chamber in the nest for mating and reproduction with the queen, and in the early stage of colony formation he assists with what work? Choose the appropriate answer.",
     "options": [
-      "突擊入侵者",
-      "飼育兵蟻",
-      "飼育若蟲",
-      "飼育蟻后"
+      "突擊入侵者 (Attacking intruders)",
+      "飼育兵蟻  (Feeding soldier termites)",
+      "飼育若蟲 (Feeding nymphs)",
+      "飼育蟻后  (Feeding the queen)"
     ],
     "correct": 2
   },
   {
-    "question": "那一種是形容白蟻后的特徵？",
+    "question": "那一種是形容白蟻后的特徵？\nWhich describes the characteristics of the termite queen?",
     "options": [
-      "身長約十五毫米；每日能生產大約100蟻卵",
-      "身長約二十五毫米；每日能生產大約1000蟻卵",
-      "身長約三十五毫米；每日能生產大約1000蟻卵",
-      "身長約四十五毫米；每日能生產大約1500蟻卵"
+      "身長約十五毫米；每日能生產大約100蟻卵 (Body about 15 mm long; lays about 100 eggs per day)",
+      "身長約二十五毫米；每日能生產大約1000蟻卵 (Body about 25 mm long; lays about 1000 eggs per day)",
+      "身長約三十五毫米；每日能生產大約1000蟻卵 (Body about 35 mm long; lays about 1000 eggs per day)",
+      "身長約四十五毫米；每日能生產大約1500蟻卵  (Body about 45 mm long; lays about 1500 eggs per day)"
     ],
     "correct": 1
   },
   {
-    "question": "請問乾木白蟻的糞粒是呈什麼形狀？",
+    "question": "請問乾木白蟻的糞粒是呈什麼形狀？\nWhat shape are the faecal pellets of drywood termites?",
     "options": [
-      "A . 六面形",
-      "B . 三角形",
-      "C . 圓柱形",
-      "D . 四方形"
+      "六面形 (Hexagonal)",
+      "三角形  (Triangular)",
+      "圓柱形 (Cylindrical)",
+      "四方形  (Square)"
     ],
     "correct": 0
   },
   {
-    "question": "家白蟻中(兵蟻) 在蟻巢中工作是甚麼？\nI. 攻擊入侵者\nII. 餵養若蟻(BB)\nIII. 照顧蟻后\nIV. 分配食物",
+    "question": "家白蟻中(兵蟻) 在蟻巢中工作是甚麼？\nWhat is the job of soldier termites in a household termite (Formosan subterranean termite) colony?",
     "options": [
-      "攻擊入侵者",
-      "餵養若蟻(BB)",
-      "照顧蟻后",
-      "分配食物"
+      "攻擊入侵者 (Attacking intruders)",
+      "餵養若蟻(BB)  (Feeding nymphs (BB))",
+      "照顧蟻后  (Caring for the queen)",
+      "分配食物 (Distributing food)"
     ],
     "correct": 0
   },
   {
-    "question": "使用心居康白蟻族群滅治系統的好處？\nI. 提供長期保護\nII. 纖滅整個白蟻群\nIII. 降低治理風險\nIV. 沒有重複噴灑化學劑",
+    "question": "使用心居康白蟻族群滅治系統的好處？\nWhat are the benefits of using the Sentricon colony elimination system?\nI. 提供長期保護\n Provides long-term protection\n\nII. 纖滅整個白蟻群\n Eliminates the entire termite colony\n\nIII. 降低治理風險\n Reduces treatment risk\n\nIV. 沒有重複噴灑化學劑\nNo repeated chemical spraying",
     "options": [
       "I+II+III",
       "I+II+IV",
       "II+III+IV",
-      "以上皆是"
+      "以上皆是  (All of the above)"
     ],
     "correct": 3
   },
   {
-    "question": "白蟻屬於            動物，它有相連的外骨骼和表皮？\nI. 肢節\nII. 接肢\nIII. 節肢\nIV. 脫節",
+    "question": "白蟻屬於___動物，它有相連的外骨骼和表皮？\nTermites belong to ___ animals; they have joined exoskeleton and cuticle?",
     "options": [
-      "肢節",
-      "接肢",
-      "節肢",
-      "脫節"
+      "肢節  (Limb segment)",
+      "接肢  (Joint limb)",
+      "節肢  (Arthropod)",
+      "脫節 (Disjointed)"
     ],
     "correct": 2
   },
   {
-    "question": "家白蟻中(工蟻) 在蟻巢中工作或特徵是甚麼？\nI. 建設、修補蟻巢及蟻路\nII. 它們負責照顧及餵飼不同成員\nIII. 白蟻工蟻長約五毫米",
+    "question": "家白蟻中(工蟻) 在蟻巢中工作或特徵是甚麼？\nWhat is the work or characteristic of worker termites in a household termite colony?",
     "options": [
-      "建設、修補蟻巢及蟻路",
-      "它們負責照顧及餵飼不同成員",
-      "白蟻工蟻長約五毫米",
-      "以上皆是"
+      "建設、修補蟻巢及蟻路  (Build and repair the nest and tunnels)",
+      "它們負責照顧及餵飼不同成員 (They care for and feed different members)",
+      "白蟻工蟻長約五毫米  (Worker termites are about 5 mm long)",
+      "以上皆是  (All of the above)"
     ],
     "correct": 3
   },
   {
-    "question": "我們日常主要針對(家白蟻)台灣乳白蟻， 是全球第幾      進取的品種？\nI. 第一\nII. 笫二",
+    "question": "我們日常主要針對(家白蟻)台灣乳白蟻， 是全球第幾___進取的品種？\nThe household termite we mainly target is the Formosan subterranean termite, which is the ___ most aggressive species in the world?",
     "options": [
-      "第一",
-      "笫二",
-      "C.  第三",
-      "D.  第四"
+      "第一  (First)",
+      "笫二 (Second)",
+      "第三 (Third)",
+      "第四 (Fourth)"
     ],
     "correct": 1
   },
   {
-    "question": "白蟻藥水的原理是透過白蟻藥液噴注產生化學屏障，保護木結構控制白蟻入侵，以下那一樣不能用此法？",
+    "question": "白蟻藥水的原理是透過白蟻藥液噴注產生化學屏障，保護木結構控制白蟻入侵，以下那一樣不能用此法？\nThe principle of termite liquid treatment is to create a chemical barrier by injecting termiticide to protect wooden structures and control termite invasion. Which of the following cannot be treated by this method?",
     "options": [
-      "白蟻活躍範圍",
-      "所有木的制成品",
-      "所有帶電的物件",
-      "所有固定櫃(入牆櫃)及洗滌盆"
+      "白蟻活躍範圍  (Termite-active areas)",
+      "所有木的制成品 (All wooden products)",
+      "所有帶電的物件 (All electrically powered objects)",
+      "所有固定櫃(入牆櫃)及洗滌盆  (All fixed cabinets (built-in) and sinks)"
     ],
     "correct": 2
   },
   {
-    "question": "以下那項是使得心居康白蟻族群滅治系統的好處？\nI. 提供長期保護\nII. 能纖滅整個白蟻巢\nIII. 降低治理風險\nIV. 立即殺滅白蟻\nV. 沒有重複噴灑化學物",
-    "options": [
-      "I+II+III+IV",
-      "I+II+IV+V",
-      "I+II+III+V",
-      "以上皆是",
-      "問答題:"
-    ],
-    "correct": 2
-  },
-  {
-    "question": "如何可知道白蟻巢已被心居康滅治？\nI. 已沒有工蟻\nII. 藥餌消耗達100%\nIII. 藥餌消耗比之前減少\nIV. 已有一段時間沒有進食",
+    "question": "如何可知道白蟻巢已被心居康滅治？\nHow do we know a termite colony has been eliminated by Sentricon?\n\nI. 已沒有工蟻\nNo more worker termites\n\nII. 藥餌消耗達100%\n Bait consumption reaches 100%\n\nIII. 藥餌消耗比之前減少\nBait consumption is less than before\n\nIV. 已有一段時間沒有進食\n No feeding for some time",
     "options": [
       "I+II+III",
       "I+II+IV",
       "I+III+IV",
-      "以上皆是"
+      "以上皆是 (All of the above)"
     ],
     "correct": 2
   },
   {
-    "question": "心居康白蟻族群滅治系統是通過幾丁質控制白蟻的脫皮，它們蛻皮失敗，使整巢白蟻被滅治，它主要針對那一個類別的白議？",
+    "question": "心居康白蟻族群滅治系統是通過幾丁質控制白蟻的脫皮，它們蛻皮失敗，使整巢白蟻被滅治，它主要針對那一個類別的白議？\nThe Sentricon system controls termite moulting through chitin synthesis inhibition; they fail to moult and the whole colony is eliminated. Which caste does it mainly target?",
     "options": [
-      "A. 蟻后",
-      "B. 蟻皇",
-      "C. 兵蟻",
-      "D. 工蟻"
+      "蟻后  (Queen)",
+      "蟻皇  (King)",
+      "兵蟻 (Soldier)",
+      "工蟻 (Worker)"
     ],
     "correct": 3
   },
   {
-    "question": "以下那項是香港白蟻族群最活躍季節？",
+    "question": "以下那項是香港白蟻族群最活躍季節？\nWhich is the most active season for termite colonies in Hong Kong?",
     "options": [
-      "秋、冬季",
-      "夏、冬季",
-      "春、夏季",
-      "任何時候都活躍"
+      "秋、冬季  (Autumn and winter)",
+      "夏、冬季 (Summer and winter)",
+      "春、夏季 (Spring and summer)",
+      "任何時候都活躍  (Active at all times)"
     ],
     "correct": 2
   },
   {
-    "question": "白蟻藥水灌注，在家居治理過程中我們會相距多少米進行鑽孔？",
+    "question": "白蟻藥水灌注，在家居治理過程中我們會相距多少米進行鑽孔？\nWhen injecting termite liquid in residential treatment, at what interval (in metres) do we drill holes?",
     "options": [
-      "A. 1至2米",
-      "B. 3至4米",
-      "C. 5至6米",
-      "D. 7至8米"
+      "1至2米 (1-2 m)",
+      "3至4米  (3-4 m)",
+      "5至6米 (5-6 m)",
+      "7至8米  (7-8 m)"
     ],
     "correct": 0
   },
   {
-    "question": "請問那種是白蟻的類別之一?\nI. 浮木白蟻\nII. 濕木白蟻\nIII. 樹木白蟻\nIV. 蛀木白蟻",
-    "options": [
-      "浮木白蟻",
-      "濕木白蟻",
-      "樹木白蟻",
-      "蛀木白蟻"
-    ],
-    "correct": 1
-  },
-  {
-    "question": "白蟻表皮的作用是什麼呢?\nI. 保護身體\nII. 支撐\nIII. 防止細菌入侵\nIV. 防止身體水分流失",
+    "question": "白蟻表皮的作用是什麼呢?\nWhat are the functions of the termite cuticle?\n\nI. 保護身體\nProtect the body\n\nII. 支撐\nSupport\n\nIII. 防止細菌入侵\nPrevent bacterial invasion\n\nIV. 防止身體水分流失\n Prevent body water loss",
     "options": [
       "I+II+III",
       "I+II+IV",
       "II+III+IV",
-      "以上皆是"
+      "以上皆是  (All of the above)"
     ],
     "correct": 1
   },
   {
-    "question": "工蟻最多能夠離開巢穴多少尺去覓食呢?",
+    "question": "工蟻最多能夠離開巢穴多少尺去覓食呢?\nHow many feet at most can worker termites travel from the nest to forage?",
     "options": [
-      "100尺",
-      "300尺",
-      "500尺",
-      "800尺"
+      "100尺   (100 ft)",
+      "300尺  (300 ft)",
+      "500尺  (500 ft)",
+      "800尺  (800 ft)"
     ],
     "correct": 2
   },
   {
-    "question": "那一個是最適合白蟻生存的溫度?",
+    "question": "那一個是最適合白蟻生存的溫度?\nWhich is the most suitable temperature for termite survival?",
     "options": [
-      "攝氏十五度至四十度",
-      "攝氏負三度至三十七度",
-      "攝氏二十四度至三十五度",
-      "攝氏二十度至三十度"
+      "攝氏十五度至四十度  (15°C to 40°C)",
+      "攝氏負三度至三十七度  (-3°C to 37°C)",
+      "攝氏二十四度至三十五度 (24°C to 35°C)",
+      "攝氏二十度至三十度  (20°C to 30°C)"
     ],
     "correct": 2
   },
   {
-    "question": "蟻后生命週可達多少年?",
+    "question": "蟻后生命週可達多少年?\nHow many years can the queen's lifespan reach?",
     "options": [
-      "5至8年",
-      "8至12年",
-      "8至15年",
-      "10至15年"
+      "5至8年 (5-8 years)",
+      "8至12年 (8-12 years)",
+      "8至15年  (8-15 years)",
+      "10至15年 (10-15 years)"
     ],
     "correct": 3
   },
   {
-    "question": "那種不是工蟻的工作?",
+    "question": "那種不是工蟻的工作?\nWhich is NOT the work of worker termites?",
     "options": [
-      "建設、修補蟻巢及蟻路",
-      "保護巢穴及攻擊入侵者",
-      "覓食",
-      "負責照顧及餵飼不同成員"
+      "建設、修補蟻巢及蟻路 (Build and repair the nest and tunnels)",
+      "保護巢穴及攻擊入侵者  (Protect the nest and attack intruders)",
+      "覓食  (Foraging)",
+      "負責照顧及餵飼不同成員 (Care for and feed different members)"
     ],
     "correct": 1
   },
   {
-    "question": "當檢查時, 當兵蟻受到干擾時. 牠們會作出什麼行為?\nI. 通知蟻后立即離開巢穴\nII. 將所有幼蟲搬遷到安全地方\nIII. 用鉗發出聲音作為警號\nIV. 阻止工蟻活動一起攻擊入侵者",
+    "question": "當檢查時, 當兵蟻受到干擾時. 牠們會作出什麼行為?\nDuring inspection, when soldier termites are disturbed, what behaviour do they show?",
     "options": [
-      "通知蟻后立即離開巢穴",
-      "將所有幼蟲搬遷到安全地方",
-      "用鉗發出聲音作為警號",
-      "阻止工蟻活動一起攻擊入侵者"
+      "通知蟻后立即離開巢穴  (Notify the queen and immediately leave the nest)",
+      "將所有幼蟲搬遷到安全地方  (Move all larvae to a safe place)",
+      "用鉗發出聲音作為警號 (Use their mandibles to make sounds as an alarm)",
+      "阻止工蟻活動一起攻擊入侵者 (Stop worker activity and attack intruders together)"
     ],
     "correct": 2
   },
   {
-    "question": "生殖蟻的特徵是什麼?\nI. 善於飛行\nII. 交配\nIII. 稱為飛蟻\nIV. 當巢穴發展到四至五年時間便出現\nV. 數小時便死亡",
+    "question": "生殖蟻的特徵是什麼?\nWhat are the characteristics of reproductive termites (alates)?\n\nI. 善於飛行\n Good at flying\n\nII. 交配\n Mating\n\nIII. 稱為飛蟻\nCalled flying ants\n\nIV. 當巢穴發展到四至五年時間便出現\nAppear when the colony develops to 4-5 years\n\nV. 數小時便死亡\nDie within a few hours",
     "options": [
       "I+II+III+IV",
       "I+II+III+V",
       "II+III+IV+V",
-      "以上皆是"
+      "以上皆是  (All of the above)"
     ],
     "correct": 2
   },
   {
-    "question": "白蟻是通過什麼攸同伴到達合適的地方?",
+    "question": "下列哪項關於「濕木白蟻」與「乾木白蟻」的描述是正確的？\nWhich of the following descriptions of 'dampwood termites' and 'drywood termites' is correct?",
     "options": [
-      "通過費洛蒙信息素作溝通",
-      "通過費爾蒙信息素作溝通",
-      "通過費內蒙信息素作溝通",
-      "通過費立蒙信息素作溝通"
+      "對建築物結構破壞最嚴重  (Cause the most severe damage to building structures)",
+      "主要在木材內築巢，群體比土棲性白蟻顯著較小 (Mainly nest inside wood; colonies are significantly smaller than soil-dwelling termites)",
+      "必須與泥土接觸才能生存  (Must contact soil to survive)",
+      "糞粒呈圓形 (Faecal pellets are round)"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "「黃翅大白蟻」（Macrotermes Barneyi）在公司內部的俗稱是什麼？\nWhat is the internal nickname for 'Yellow-winged Macrotermite' (Macrotermes barneyi)?",
+    "options": [
+      "家白蟻 (Household termite)",
+      "土白蟻 (Soil termite)",
+      "乳白蟻 (Milky termite)",
+      "翅白蟻 (Winged termite)"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "白蟻可以存活的溫度下限與上限約為？\nWhat are approximately the lower and upper temperature limits for termite survival?",
+    "options": [
+      "-3°C 至 37°C  (-3°C to 37°C)",
+      "0°C 至 30°C (0°C to 30°C)",
+      "5°C 至 40°C   (5°C to 40°C)",
+      "-10°C 至 25°C (-10°C to 25°C)"
     ],
     "correct": 0
   },
   {
-    "question": "以下那項不是主要用來分辨飛螞蟻和飛白蟻的特徵?",
+    "question": "台灣乳白蟻屬於土棲性白蟻，但它與一般土棲性白蟻不同之處是？\nThe Formosan subterranean termite is a soil-dwelling termite, but how is it different from ordinary soil-dwelling termites?",
     "options": [
-      "觸角",
-      "腰部",
-      "翅膀",
-      "眼睛"
-    ],
-    "correct": 3
-  },
-  {
-    "question": "心居康是白蟻族群滅治系統之一，它的英文是?\nI. Santricon\nII. Sentricon\nIII. Sentrecon\nIV. Sentricom",
-    "options": [
-      "Santricon",
-      "Sentricon",
-      "Sentrecon",
-      "Sentricom"
+      "必須永久與泥土接觸  (Must permanently contact soil)",
+      "不需要與泥土接觸也能完全脫離地面生存  (Can survive entirely above ground without contacting soil)",
+      "不會築蟻路 (Does not build tunnels)",
+      "不會分飛 (Does not swarm)"
     ],
     "correct": 1
   },
   {
-    "question": "心居康系統的主要有效成份多氟脲含多少% ?",
+    "question": "受白蟻侵擾的常見跡象不包括以下哪一項？\nWhich of the following is NOT a common sign of termite infestation?",
     "options": [
-      "0.05",
-      "0.5",
-      "99.5"
+      "木製品被破壞 (Damage to wooden items)",
+      "白蟻泥路 (Termite mud tubes)",
+      "聽到「嘀嘀」警號聲  (Hearing a 'beep' alarm sound)",
+      "牆壁出現大片水漬 (Large water stains on walls)"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "Sentricon「心居康」 藥餌的主要有效成分及濃度是？\nWhat is the main active ingredient and concentration of the Sentricon bait?",
+    "options": [
+      "芬普尼 0.5% (Fipronil 0.5%)",
+      "多氟脲 0.5%  (Noviflumuron 0.5%)",
+      "氯氰菊酯 1%  (Cypermethrin 1%)",
+      "賽滅寧 0.5% (Cypermethrin 0.5%)"
     ],
     "correct": 1
   },
   {
-    "question": "白蟻蟻路的作用是什麼？",
+    "question": "白蟻成員之間主要透過什麼作溝通，引導同伴到達合適地方？\nHow do termite members mainly communicate to guide companions to suitable places?",
     "options": [
-      "保持牠們活動範圍裡的溫度及濕度",
-      "請列出三個會被緊密監察及記錄的心居康藥餌資訊。",
-      "工蟻與兵蟻的比例、顏色、行為模式及藥消耗量會被謹密監察。"
+      "聲波 (Sound waves)",
+      "費洛蒙  (Pheromone)",
+      "觸電  (Electric shock)",
+      "光線 (Light)"
     ],
-    "correct": 2
-  },
-  {
-    "question": "心居康系統藥餌內的        與       的比例、顏色、行模式及藥消耗量會被謹密監察。",
-    "options": [
-      "工蟻、蟻后",
-      "兵蟻、生殖",
-      "蟻皇、蟻后",
-      "工蟻、兵蟻"
-    ],
-    "correct": 3
-  },
-  {
-    "question": "心居康白蟻族群滅治系統是通過控制白蟻的什麼去導致牠們脫皮失敗。",
-    "options": [
-      "機丙質",
-      "機丁質",
-      "幾丙質",
-      "幾丁質"
-    ],
-    "correct": 3
-  },
-  {
-    "question": "為什麼家白蟻會被列為”社會昆蟲”？",
-    "options": [
-      "因為蟻巢內有不同角式",
-      "在蟻巢內協助建造一個房間用作與蟻后交配繁殖之用及在白蟻巢形成初期協助飼育幼蟲",
-      "保持牠們活動範圍裡的溫度及濕度"
-    ],
-    "correct": 2
+    "correct": 1
   }
 ]

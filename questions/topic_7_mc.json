@@ -1,232 +1,332 @@
 [
   {
-    "question": "在本港的家居環境中常見的鼠類有那幾類？\nI. 挪威鼠\nII. 黑家鼠\nIII. 小家鼠\nIV. 屋頂鼠",
+    "question": "在本港的家居環境中常見的鼠類有那幾類？\nWhat types of rodents are common in local households?\n\nI. 挪威鼠\nNorway rat\n\nII. 黑家鼠\nBlack rat\n\nIII. 小家鼠\n House mouse\n\nIV. 屋頂鼠\nRoof rat",
     "options": [
       "I+II+III",
       "I+II+IV",
       "I+III+V",
-      "以上皆是"
+      "以上皆是 (All of the above)"
     ],
     "correct": 3
   },
   {
-    "question": "黑家鼠: 又名屋頂鼠、船鼠、玄鼠、黃胸鼠它們最愛出沒地方？",
+    "question": "黑家鼠: 又名屋頂鼠、船鼠、玄鼠、黃胸鼠它們最愛出沒地方？\nBlack rat (also roof rat, ship rat, yellow-thoraxed rat): where do they most like to appear?",
     "options": [
-      "在高層、屋頂空隙、管道及 槽溝",
-      "在中低層、屋頂、空房間、管道及 槽溝",
-      "在低層、屋頂空隙、管道及槽溝",
-      "在中低高層、屋頂空隙、管道及槽溝"
+      "在高層、屋頂空隙、管道及 槽溝 (In high floors, roof voids, pipes and gutters)",
+      "在中低層、屋頂、空房間、管道及 槽溝 (In mid-low floors, roofs, empty rooms, pipes",
+      "在低層、屋頂空隙、管道及槽溝  (In low floors, roof voids, pipes and gutters)",
+      "在中低高層、屋頂空隙、管道及槽溝   (In low/mid/high floors, roof voids, pipes and gutters)"
     ],
     "correct": 0
   },
   {
-    "question": "那些是老鼠的行及特性？\nI. 每群均居於明確的領域內，成年的老鼠會攻擊所有侵略者\nII. 群居或與同族集居\nIII. 對新奇物件充滿好奇\nIV. 每群均被一雄性支配",
+    "question": "那些是老鼠的行為及特性？\nWhich are the behaviours and characteristics of rats?\n\nI. 每群均居於明確的領域內，成年的老鼠會攻擊所有侵略者\nEach group lives in a defined territory; adult rats attack all intruders\n\nII. 群居或與同族集居\nLive in groups or with their own kind\n\nIII. 對新奇物件充滿好奇\n Full of curiosity about novel objects\n\nIV. 每群均被一雄性支配\nEach group is dominated by one male",
     "options": [
       "A. I+II+III",
       "B. I+II+IV",
       "C. I+III+IV",
-      "D. 以上皆是"
+      "D. 以上皆是  (All of the above)"
     ],
     "correct": 3
   },
   {
-    "question": "以下那些是老鼠的技能和習慣？\nI. 優良的平衡力，從高處跳下時能輕易地用雙腳著地\nII. 跳躍力很好，可跳至一米高\nIII. 善於爬行及游泳\nIV. 活動範圍: 大鼠30-35米，小鼠5-10米",
+    "question": "以下那些是老鼠的技能和習慣？\nWhich are the skills and habits of rats?\n\nI. 優良的平衡力，從高處跳下時能輕易地用雙腳著地\nExcellent balance; can land on feet when jumping from heights\n\nII. 跳躍力很好，可跳至一米高\nGood jumping ability, can jump up to 1 m high\n\nIII. 善於爬行及游泳\nGood at climbing and swimming\n\nIV. 活動範圍: 大鼠3-5米，小鼠50-100米\nActivity range: rats 3-5 m, mice 50-100 m",
     "options": [
       "I+II+III",
       "I+II+IV",
       "I+III+IV",
-      "以上皆是"
-    ],
-    "correct": 3
-  },
-  {
-    "question": "以下那幾點是老鼠的感官能力？\nI. 臭覺發達，能夠清楚記憶毒餌的氣味\nII. 聽覺敏銳，可聽到超聲波\nIII. 能夠辨別同族成員、活動範圍的標記及食物來源的位置\nIV. 視覺良好特別對黃色和綠色的物件反應較強",
-    "options": [
-      "I+II+III",
-      "I+II+IV",
-      "I+III+IV",
-      "以上皆是"
+      "以上皆是 (All of the above)"
     ],
     "correct": 0
   },
   {
-    "question": "通常在視察時都不會發現老鼠，所以應留意牠們留下的痕跡？",
+    "question": "以下那幾點是老鼠的感官能力？\nWhich points are the sensory abilities of rats?\n\nI. 臭覺發達，能夠清楚記憶毒餌的氣味\n Keen sense of smell; can clearly remember the odour of poison bait\n\nII. 聽覺敏銳，可聽到超聲波\nSharp hearing; can hear ultrasound\n\nIII. 能夠辨別同族成員、活動範圍的標記及食物來源的位置\n Can distinguish colony members, territory markers and food source locations\n\nIV. 視覺良好特別對黃色和綠色的物件反應較強\nGood vision, especially strong response to yellow and green objects",
     "options": [
-      "糞便、通道、鼠洞、擦積、傷痕",
-      "糞便、管道、鼠洞、擦積、咬痕",
-      "糞便、通道、鼠洞、擦積、咬痕",
-      "糞便、氣味、毛髮、擦積、咬痕"
-    ],
-    "correct": 2
-  },
-  {
-    "question": "設置藥餌盒在外圍時藥餌盒相距約多遠較合適？",
-    "options": [
-      "5-10 米",
-      "5-10尺",
-      "10-15米",
-      "10-15尺"
-    ],
-    "correct": 3
-  },
-  {
-    "question": "挪威鼠牠們一般體長(頭至尾) 約為多小厘米？",
-    "options": [
-      "25厘米-45厘米",
-      "30厘米-45厘米",
-      "35厘米-45厘米",
-      "40厘米-45厘米"
-    ],
-    "correct": 2
-  },
-  {
-    "question": "盡力堵塞牠們出入位置(找出牠們出入位置叫客人堵塞，手能觸及可由技術員處)?",
-    "options": [
-      "A. II+III+IV",
-      "B. I+III+IV",
-      "C. I+II+IV",
-      "D. 以上皆是"
-    ],
-    "correct": 3
-  },
-  {
-    "question": "老鼠的繁殖能力十分驚人每年能生產多少？",
-    "options": [
-      "A. 每年可產3-5胎，每胎產仔數約為5-14隻",
-      "B. 每年可產5-7胎，每胎產仔數約為5-14隻",
-      "C. 每年可產6-9胎，每胎產仔數約為5-14隻",
-      "D. 每年可產5-8胎，每胎產仔數約為5-14隻."
-    ],
-    "correct": 3
-  },
-  {
-    "question": "老鼠藥餌盒的警告標語為何是用紅色印刷請找合適答案？",
-    "options": [
-      "A. 因牠們對紅色特別敏感及被吸引",
-      "B. 美觀、配合藥餌盒設計",
-      "C. 紅色代表危險、警剔其他人，勿胡亂觸碰",
-      "D. 牠們是色盲"
-    ],
-    "correct": 2
-  },
-  {
-    "question": "有一市民顧用了一間蟲害公司在屋內滅鼠，而家中小朋友因誤服了老鼠藥下報警召喚救護車送去醫院，就此事件你估計該蟲害公司沒有使用以下那種物資？",
-    "options": [
-      "鼠夾",
-      "老鼠膠",
-      "老鼠藥餌盒",
-      "老鼠籠"
-    ],
-    "correct": 2
-  },
-  {
-    "question": "一個已裝了蚊網並長開冷氣的物業，做了多次在課堂提及的品種的飛蟲治理仍有飛蟲問題但也有很多死的飛蟲，會是以下那個原因？\nI. 殺蟲劑開得太稀\nII. 冷霧(Turbo)噴得不均勻\nIII. 殺蟲劑藥效已分解\nIV. 繁殖源頭仍未處理",
-    "options": [
-      "殺蟲劑開得太稀",
-      "冷霧(Turbo)噴得不均勻",
-      "殺蟲劑藥效已分解",
-      "繁殖源頭仍未處理"
-    ],
-    "correct": 3
-  },
-  {
-    "question": "當更換老鼠藥餌時應注意那幾個步驟請找合適答案？",
-    "options": [
-      "A. I+II+III",
-      "B. I+II+IV",
-      "C. I+III+IV",
-      "D.以上皆是"
-    ],
-    "correct": 2
-  },
-  {
-    "question": "以下那種方法是處理鼠患應做的基本控制？\nI. 杜絕老鼠食物源\nII. 擺放老鼠籠及/或老鼠夾\nIII. 設置藥餌盒\nIV. 安裝超聲波",
-    "options": [
-      "杜絕老鼠食物源",
-      "擺放老鼠籠及/或老鼠夾",
-      "設置藥餌盒",
-      "安裝超聲波"
+      "I+II+III",
+      "I+II+IV",
+      "I+III+IV",
+      "以上皆是 (All of the above)"
     ],
     "correct": 0
   },
   {
-    "question": "以下那幾種是果蠅的特性？\nI. 身長約3-4 毫米\nII. 身呈黑色\nIII. 眼睛通常紅色\nIV. 愛吃新鮮蔬果、醋、酒",
+    "question": "通常在視察時都不會發現老鼠，所以應留意牠們留下的痕跡？\nUsually rats are not found during inspection, so we should note the traces they leave.",
     "options": [
-      "I+II+III",
-      "I+II+IV",
-      "I+III+IV",
-      "以上皆是"
+      "糞便、通道、鼠洞、擦積、傷痕 (Droppings, runways, burrows, rub marks, gnaw marks)",
+      "糞便、管道、鼠洞、擦積、咬痕  (Droppings, pipes, burrows, rub marks, gnaw marks)",
+      "糞便、通道、鼠洞、擦積、咬痕 (Droppings, runways, burrows, rub marks, gnaw marks)",
+      "糞便、氣味、毛髮、擦積、咬痕 (Droppings, odour, hair, rub marks, gnaw marks)"
     ],
     "correct": 2
   },
   {
-    "question": "以下那幾樣是蛾蠅的特徵？\nI. 有絨毛及纖細\nII. 黃色,啡灰色至深黑色\nIII. 翅膀呈三角形\nIV. 全身有細毛",
+    "question": "設置藥餌盒在外圍時藥餌盒相距約多遠較合適？\nWhen placing bait stations on the perimeter, about what distance between stations is appropriate?",
+    "options": [
+      "5-10 米  (5-10 m)",
+      "5-10尺  (5-10 ft)",
+      "10-15米  (10-15 m)",
+      "10-15尺  (10-15 ft)"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "挪威鼠牠們一般體長(頭至尾) 約為多小厘米？\nWhat is the general body length (head to tail) of the Norway rat in cm?",
+    "options": [
+      "25厘米-45厘米  (25-45 cm)",
+      "30厘米-45厘米  (30-45 cm)",
+      "35厘米-45厘米 (35-45 cm)",
+      "40厘米-45厘米 (40-45 cm)"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "當發現在餐廳厨房位置的老鼠膠未能完全發揮作用時，我們應如何跟進？\nWhen rodent glue in a restaurant kitchen is not fully effective, how should we follow up?\n\nI.盡力堵塞牠們出入位置(找出牠們出入位置叫客人堵塞，手能觸及可由技術員處理\nTry to block their entry points (ask customer to block; technician can handle reachable ones)\n\nII. 杜絕牠們食物來源\nCut off their food source\n\nIII. 放置老鼠籠\nPlace rat cages\n\nIV. 放置老鼠夾\nPlace rat traps",
+    "options": [
+      "II+III+IV",
+      "I+III+IV",
+      "I+II+IV",
+      "以上皆是 (All of the above)"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "老鼠的繁殖能力十分驚人每年能生產多少？\nRats' reproductive ability is amazing; how many can they produce per year?",
+    "options": [
+      "A. 每年可產3-5胎，每胎產仔數約為5-14隻  (3-5 litters per year, 5-14 pups per litter)",
+      "B. 每年可產5-7胎，每胎產仔數約為5-14隻 (5-7 litters per year, 5-14 pups per litter)",
+      "C. 每年可產6-9胎，每胎產仔數約為5-14隻  (6-9 litters per year, 5-14 pups per litter)",
+      "D. 每年可產5-8胎，每胎產仔數約為5-14隻. (5-8 litters per year, 5-14 pups per litter.)"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "老鼠藥餌盒的警告標語為何是用紅色印刷請找合適答案？\nWhy is the warning text on rodent bait stations printed in red? Find the appropriate answer.",
+    "options": [
+      "因牠們對紅色特別敏感及被吸引  (Because they are especially sensitive to and attracted by red)",
+      "美觀、配合藥餌盒設計  (For aesthetics, matching the bait station design)",
+      "紅色代表危險、警剔其他人，勿胡亂觸碰 (Red represents danger, warning others not to touch randomly)",
+      "牠們是色盲  (They are colour blind)"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "有一市民顧用了一間蟲害公司在屋內滅鼠，而家中小朋友因誤服了老鼠藥下報警召喚救護車送去醫院，就此事件你估計該蟲害公司沒有使用以下那種物資？\nA citizen hired a pest company to control rats indoors; the child accidentally ingested rat poison and was taken to hospital by ambulance. From this incident, which material do you estimate the pest company did NOT use?",
+    "options": [
+      "鼠夾 (Rat trap)",
+      "老鼠膠  (Rodent glue)",
+      "老鼠藥餌盒 (Rodent bait station)",
+      "老鼠籠 (Rat cage)"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "一個已裝了蚊網並長開冷氣的物業，做了多次在課堂提及的品種的飛蟲治理仍有飛蟲問題但也有很多死的飛蟲，會是以下那個原因？\nA property with mosquito nets installed and AC always on, after several treatments for the fly species mentioned in class still has fly problems but also many dead flies - which is the reason?",
+    "options": [
+      "殺蟲劑開得太稀  (Insecticide too diluted)",
+      "冷霧(Turbo)噴得不均勻 (Cold fog (Turbo) uneven)",
+      "殺蟲劑藥效已分解  (Insecticide degraded)",
+      "繁殖源頭仍未處理  (Breeding source not yet treated)"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "當更換老鼠藥餌時應注意那幾個步驟請找合適答案？\nWhat steps should be noted when replacing rodent bait? Find the appropriate answer.\n\nI.更換殘破及不清潔警告標語\nReplace damaged and dirty warning labels\n\nII.不需要更換舊又發霉藥餌免做成浪費支持環保\n No need to replace old mouldy bait to avoid waste, supporting environmental protection\n\nIII.設置藥餌盒於老鼠活躍、覓食及棲息的地方\nPlace bait stations where rats are active, feeding and harbouraging\n\nIV. 確保藥餌盒完整無缺、藥餌可穩妥存放\nEnsure bait stations are intact and bait can be stored securely",
     "options": [
       "I+II+III",
       "I+II+IV",
       "I+III+IV",
-      "以上皆是"
+      "以上皆是 (All of the above)"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "以下那種方法是處理鼠患應做的基本控制？\nWhich method is the basic control to be done for rodent infestation?",
+    "options": [
+      "杜絕老鼠食物源 (Cut off rat food source)",
+      "擺放老鼠籠及/或老鼠夾  (Place rat cages and/or rat traps)",
+      "設置藥餌盒 (Set bait stations)",
+      "安裝超聲波  (Install ultrasound)"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "以下那幾種是果蠅的特性？\nWhich are the characteristics of fruit flies?\n\nI. 身長約3-4 毫米\n Body about 3-4 mm\n\nII. 身呈黑色\nBody black\n\nIII. 眼睛通常紅色\nEyes usually red\n\nIV. 愛吃新鮮蔬果、醋、酒\nLove fresh fruit/vegetables, vinegar, wine",
+    "options": [
+      "I+II+III",
+      "I+II+IV",
+      "I+III+IV",
+      "以上皆是 (All of the above)"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "以下那幾樣是蛾蠅的特徵？\nWhich are the characteristics of moth flies (drain flies)?\n\nI. 有絨毛及纖細\nHairy and slender\n\nII. 黃色,啡灰色至深黑色\nYellow, brown-grey to dark black\n\nIII. 翅膀呈三角形\nTriangular wings\n\nIV. 全身有細毛\nCovered with fine hairs all over",
+    "options": [
+      "I+II+III",
+      "I+II+IV",
+      "I+III+IV",
+      "以上皆是 (All of the above)"
     ],
     "correct": 1
   },
   {
-    "question": "如有家蠅的滋擾我們需作檢查的重點在那，找出合適答案？",
+    "question": "如有家蠅的滋擾我們需作檢查的重點在那，找出合適答案？\nIf troubled by house flies, where should inspection focus? Find the appropriate answer.\n\nI.牠不經常在室內繁殖，所以很可能來自外面\nThey don't often breed indoors, so likely come from outside\n\nII.檢查外面的建物－周邊\nInspect exterior structures - surroundings\n\nIII.尋找垃圾區域或腐爛的有機物品\nLook for garbage areas or rotting organic matter\n\nIV.檢查更衣室、什物房等等\nInspect changing rooms, storage rooms, etc.",
     "options": [
-      "A. I+II+III",
-      "B. I+II+IV",
-      "C. I+III+IV",
-      "D.以上皆是"
+      "I+II+III",
+      "I+II+IV",
+      "I+III+IV",
+      "以上皆是 (All of the above)"
     ],
     "correct": 0
   },
   {
-    "question": "溝鼠又名褐鼠、普通鼠、挪威鼠牠們最愛出沒地方",
+    "question": "溝鼠又名褐鼠、普通鼠、挪威鼠牠們最愛出沒地方?\nThe sewer rat, also brown rat, common rat, Norway rat - where do they most appear?",
     "options": [
-      "A. 在高層、屋頂空隙、管道及槽溝",
-      "B. 在污水渠、低層、樹洞及草叢發現",
-      "C. 在污水渠、低層、地洞發現",
-      "D. 任何地方出沒"
+      "在高層、屋頂空隙、管道及槽溝  (In high floors, roof voids, pipes and gutters)",
+      "在污水渠、低層、樹洞及草叢發現  (Found in sewers, low floors, tree holes and grass)",
+      "在污水渠、低層、地洞發現 (Found in sewers, low floors, ground holes)",
+      "任何地方出沒 (Appears anywhere)"
     ],
     "correct": 2
   },
   {
-    "question": "嘗試列舉４個例子形容一下老鼠的感官能力？例一: 聽覺十分敏銳(4分)",
+    "question": "處理鼠隻屍體的個人衛生應注意地方請找合適答案？\nWhat personal hygiene should be noted when handling rat carcasses? Find the appropriate answer.\n\nI.所有被死老鼠污染的衣物和物品都要徹底消毒\nAll clothing and items contaminated by dead rats must be thoroughly disinfected\n\nII.手套需要清洗和消毒或棄掉\nGloves need washing, disinfection or disposal\n\nIII.口罩需要清洗和消毒或棄掉\nMasks need washing, disinfection or disposal\n\nIV.緊閉呼吸免吸入細箘\nHold breath to avoid inhaling bacteria",
     "options": [
-      "觸覺: 長有長觸鬚或鬚‒身上長有觸毛",
-      "聽覺：聽覺敏銳，可聽到超聲波(20KHz – 100KHz) 、對響亮的聲音和同類的痛苦呼",
-      "叫會有反應、幼鼠(5-15日)會發出40-65KHz的超聲波向母鼠求救",
-      "視覺：差劣、色盲:對黃色和綠色的物件反應較強烈",
-      "嗅覺: 發達、能夠清楚記憶毒餌的氣味、能夠辨別同族成員、活動範圍的標記及食",
-      "物來源的位置"
+      "I+II+III",
+      "I+II+IV",
+      "I+III+IV",
+      "II+III+IV"
     ],
-    "correct": 5
+    "correct": 0
   },
   {
-    "question": "案例: 有一客戶投訴每晚有蛾蠅(渠蠅) 不停在廚房出沒，相關資料及圖片也能正實此事情，但高級技術員初步處理後未有明顯改善。作為主管的你如何處理及跟進，並如何清晰解釋給客人聽，這情況是如何發生及有甚麼解決或改善方案請嘗試作答。(4分)",
+    "question": "我們常用的老鼠藥餌Contrac Blox (藍色腊粒)康特堡它的主要成分是?\nWhat is the main ingredient of the commonly used rodent bait Contrac Blox (blue wax block)?",
     "options": [
-      "仔細了解及檢查、因這些小飛蟲只會在一些有污穢及渠內出沒(有潺的位置)，如",
-      "發現有喉管及渠位建議先噴藥、之後建議客人清潔渠口及高溫清洗喉管地方、也可",
-      "封閉這渠位(如可以)"
+      "Bromadiolone (溴敵隆) 0.005% w/w 加上食品級附加材料  (Bromadiolone 0.005% w/w plus food-grade additives)",
+      "Bromadiolone (溴敵隆) 0.05% w/w 加上食品級附加材料  (Bromadiolone 0.05% w/w plus food-grade additives)",
+      "Brodifacoum (溴敵拿鼠) 0.005% w/w 加上食品級附加材料  (Brodifacoum 0.005% w/w plus food-grade additives)",
+      "Brodifacoum (溴敵拿鼠) 0.05% w/w 加上食品級附加材料  (Brodifacoum 0.05% w/w plus food-grade additives)"
     ],
-    "correct": 2
+    "correct": 0
   },
   {
-    "question": "一般情况下我們不建議放置有毒藥餌在室內環境原因何在，請詳細寫下兩個原因？  請詳細說明我們為何在老鼠治理時要帶備紙張或報紙及爽身粉？(2分)",
+    "question": "以下那幾種是House Fly 家蠅的特性？\nWhich are the characteristics of the house fly?\n\nI. 身長約4-7.5毫米\nWhich are the characteristics of the house fly?\n\nII. 身呈暗灰色\nBody dark grey\n\nIII. 眼睛通常紅色\nEyes usually red\n\nIV. 腹部有4 條垂直紋\nAbdomen has 4 vertical stripes",
     "options": [
-      "人和寵物的安全，如果老鼠死在不能觸及的位置，它將造成嚴重的衛生問題。(0.5 each)",
-      "有效地向您展示獨特環境中的老鼠活動，如老鼠步行徑和/或洞穴。(任何一個皆可1分)"
+      "I+II+IV",
+      "I+II+III",
+      "II+III+IV",
+      "以上皆是 (All of the above)"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "鼠屬於以下哪一目？\nRats belong to which order?",
+    "options": [
+      "食肉目  (Carnivora)",
+      "囓齒目  (Rodentia)",
+      "翼手目  (Chiroptera)",
+      "偶蹄目 (Artiodactyla)"
     ],
     "correct": 1
   },
   {
-    "question": "本公司採用的FINAL Blox (紅色老鼠腊) 有甚麼特式及好處請嘗試列舉兩個例子？(2分) 例一: 只需吃餌一次便可致死",
+    "question": "辨別挪威鼠同屋頂鼠，以下邊項描述正確\nTo distinguish Norway rat and roof rat, which description is correct?",
     "options": [
-      "毒藥 POISON",
-      "成分: Brodifacoum (溴敵拿鼠) 0.005% w/w 加上食品級附加材料",
-      "註冊編號: 2P295 (BB) 、第二代抗凝血劑、坑紋設計配合老鼠進食喜好",
-      "含染色及螢光劑使鼠類糞便容易被追查(黑暗中可使用紫外光燈協助",
-      "在嚴重鼠患的情況下，使用不顏色藥餌可有助辦別治理效果"
+      "挪威鼠尾長過頭加身軀，屋頂鼠尾短過頭加身軀   (Norway rat tail longer than head+body; roof rat tail shorter than head+body)",
+      "挪威鼠尾短過頭加身軀、身軀厚重；屋頂鼠尾長過頭加身軀、身軀苗條  (Norway rat tail shorter than head+body, heavy body; roof rat tail longer than head+body, slender body)",
+      "兩者尾巴長度一樣  (Both have same tail length)",
+      "挪威鼠耳大、屋頂鼠耳細 (Norway rat has big ears; roof rat has small ears)"
     ],
-    "correct": 4
+    "correct": 1
+  },
+  {
+    "question": "老鼠嘅活動習性，以下邊項正確？\nWhich of the following about rat activity habits is correct?",
+    "options": [
+      "晝出夜伏  (Active by day, hidden at night)",
+      "單獨生活，無領域性  (Solitary, no territory)",
+      "晝伏夜出，並沿牆邊或有遮蓋處建立保護路線 Hidden by day, active at night, and establish protective routes along walls or covered areas)",
+      "對新奇物件毫無戒心  (No caution about novel objects)"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "以下邊種唔屬於常見鼠傳疾病？\nWhich of the following is NOT a common rodent-borne disease?",
+    "options": [
+      "鼠疫 (Plague)",
+      "漢坦病 (Hantavirus)",
+      "戊型肝炎 (Hepatitis E)",
+      "登革熱  (Dengue fever)"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "活躍嘅鼠洞通常有以下特徵？\nActive rat burrows usually have which features?",
+    "options": [
+      "只有 1 個出口，洞口粗糙 (Only 1 entrance, rough hole)",
+      "有 2–3 個出口，深達 50 cm，洞口平滑並有糞便/食物殘屑 (2-3 entrances, up to 50 cm deep, smooth hole with droppings/food debris)",
+      "一定喺天花板 (Always in the ceiling)",
+      "洞口有蜘蛛網 (Spider webs at the hole)"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "本公司常用嘅殺鼠劑主要屬於邊一類？\nThe rodenticides our company commonly uses mainly belong to which class?",
+    "options": [
+      "神經毒劑 (Neurotoxin)",
+      "抗凝血劑 (Anticoagulant)",
+      "肌肉鬆弛劑  (Muscle relaxant)",
+      "催吐劑  (Emetic)"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "抗凝血劑中毒嘅解毒劑係？\nThe antidote for anticoagulant poisoning is?",
+    "options": [
+      "維生素 C  (Vitamin C)",
+      "維生素 K1 (Vitamin K1)",
+      "食鹽  (Salt)",
+      "葡萄糖  (Glucose)"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "本公司唔係室內使用有毒餌，主要原因係？\nThe main reason our company does not use poison bait indoors is?",
+    "options": [
+      "室內毒餌效果差   (Poison bait is ineffective indoors)",
+      "人和寵物安全；若老鼠死於不能觸及位置會造成嚴重衛生問題  (Human and pet safety; if rats die in inaccessible places it causes serious hygiene problems)",
+      "室內法律禁止  (Indoor use is legally prohibited)",
+      "毒餌怕樹熊食 (Poison bait fears being eaten by koalas)"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "老鼠藥餌盒嘅作用，以下邊項唔正確?\nWhich of the following about the function of rodent bait stations is NOT correct?",
+    "options": [
+      "設計只讓鼠類進入盒內進食藥餌 (Designed to let only rodents enter to feed on bait)",
+      "防止非目標動物和人類篡改或進入  (Prevent non-target animals and humans from tampering or entering)",
+      "可以貼上警告和檢查標籤貼上  (Can have warning and inspection labels attached)",
+      "可以放入猫狗食粮吸引老鼠 (Can put cat/dog food inside to attract rats)"
+    ],
+    "correct": 3
+  },
+  {
+    "question": "蒼蠅嘅變態屬於？\nThe metamorphosis of flies belongs to?",
+    "options": [
+      "不完全變態 (Incomplete metamorphosis)",
+      "完全變態  (Complete metamorphosis)",
+      "無變態 (No metamorphosis)",
+      "半變態 (Semi-metamorphosis)"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "以下那項不是蒼蠅造成嘅問題？\nWhich is NOT a problem caused by flies?",
+    "options": [
+      "騷擾  (Nuisance)",
+      "傳播疾病 (Disease transmission)",
+      "於食物源內產卵及成長  (Laying eggs and growing in food sources)",
+      "咬人吸血為主  (Mainly biting and blood-feeding)"
+    ],
+    "correct": 3
   }
 ]
