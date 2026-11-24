@@ -4,7 +4,7 @@ UI PRO 2026-11-13 回歸測試 — 本機靜態 server + 真 Chromium。
 零 prod 風險：唔起 Node server、唔連 Upstash、唔寫任何 data；fetch 全部 stub。
 验证：前台首頁／登入頁／節日主題、後台左側欄／權限／漢堡抽屜／print。
 """
-import threading, functools, http.server, socketserver, pathlib, sys
+import threading, functools, http.server, socketserver, pathlib, sys, re
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / 'public'
@@ -13,6 +13,11 @@ PASS, FAIL = [], []
 def ck(name, cond, extra=''):
     (PASS if cond else FAIL).append(name)
     print(('  PASS  ' if cond else '  FAIL  ') + name + (('  | ' + str(extra)) if extra else ''))
+
+def css_ver_ok(page):
+    """由頁面實際 ?v= 抽出版本再驗 200，唔 hardcode 日期 → 以後 bump 唔會再假 FAIL。"""
+    m = re.search(r'style\.css\?v=([0-9A-Za-z]+)', page.content())
+    return bool(m) and page.request.get(BASE + '/css/style.css?v=' + m.group(1)).status == 200
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
@@ -47,9 +52,7 @@ with sync_playwright() as pw:
     pg.wait_for_timeout(350)
 
     print('\n[A] 前台 index.html')
-    ck('A1 CSS 版本已 bump 且載入 200',
-       'style.css?v=20261113' in pg.content() and
-       pg.request.get(BASE + '/css/style.css?v=20261113').status == 200)
+    ck('A1 CSS 版本已 bump 且載入 200', css_ver_ok(pg))
     ck('A2 登入頁專業卡片生效', css(pg, '#loginScreen .center-card', 'maxWidth') == '420px',
        css(pg, '#loginScreen .center-card', 'maxWidth'))
     ck('A3 首頁 8 張功能卡', pg.locator('#homeScreen .module-card').count() == 8)
@@ -126,9 +129,7 @@ with sync_playwright() as pw:
     ap.wait_for_timeout(350)
 
     print('\n[B] 後台 admin.html')
-    ck('B1 CSS 版本已 bump 且載入 200',
-       'style.css?v=20261113' in ap.content() and
-       ap.request.get(BASE + '/css/style.css?v=20261113').status == 200)
+    ck('B1 CSS 版本已 bump 且載入 200', css_ver_ok(ap))
     ck('B2 19 個 nav-btn 一個都冇少／冇改 onclick',
        ap.locator('.nav-btn').count() == 19 and
        ap.locator('.nav-btn[onclick]').count() == 19)

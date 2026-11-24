@@ -1346,3 +1346,30 @@ body.fest-halloween #homeScreen .home-footer b { color: #ffd6a5; }
   #examScreen .timer { font-size: 16px; padding: 3px 10px; }
 }
 /* ===== END FRONT MOBILE 2026-11-13 ===== */
+
+/* ==================================================================
+   EXAM CONFIG PICKER 2026-11-24 — 後台考試日期／時間選單
+   只喺 #configForm scope 加新規則，唔改任何舊規則。
+   ================================================================== */
+#configForm .cfg-hint {
+  font-size: 13px; color: #4a5d52; background: #f1f7f3;
+  border: 1px solid #d6e6db; border-radius: 8px;
+  padding: 8px 12px; margin-bottom: 14px;
+}
+#configForm .cfg-datetime { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+#configForm .cfg-date-in {
+  flex: 1 1 155px; min-width: 135px; padding: 7px 9px;
+  border: 1px solid #cfd9d2; border-radius: 6px; font-size: 14px; box-sizing: border-box;
+}
+#configForm .cfg-time-sel {
+  flex: 0 0 70px; padding: 7px 5px;
+  border: 1px solid #cfd9d2; border-radius: 6px; font-size: 14px; box-sizing: border-box;
+}
+#configForm .cfg-colon { font-weight: 700; color: #4a5d52; }
+#configForm .cfg-preview { font-size: 12px; color: #6b7b72; margin-top: 5px; }
+#configForm .cfg-preview b { color: #1a6b45; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+@media (max-width: 700px) {
+  #configForm .cfg-date-in { flex: 1 1 100%; min-width: 0; }
+  #configForm .cfg-time-sel { flex: 1 1 62px; }
+}
+/* ===== END EXAM CONFIG PICKER 2026-11-24 ===== */

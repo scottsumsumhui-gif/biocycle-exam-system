@@ -7,7 +7,7 @@
 <link rel="icon" href="img/favicon.ico">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/style.css?v=2026111304">
+<link rel="stylesheet" href="css/style.css?v=2026112401">
 </head>
 <body>
 
@@ -1701,6 +1701,94 @@ function showChangeMyPw() {
 
 // ===== EXAM CONFIG =====
 let topicsList = [];
+
+// ===== EXAM CONFIG 日期時間選單（2026-11-24）=====
+// 全部用選單／日期選擇器，唔再手打，杜絕全形冒號／格式錯。
+// 分鐘以 15 分鐘為間隔；舊設定唔係 15 倍數時保留做「原設定」選項，唔會靜靜改時間。
+const CFG_MINUTES = ['00', '15', '30', '45'];
+
+function cfgNorm(s) {
+  return String(s || '').replace(/：/g, ':').replace(/　/g, ' ').trim();
+}
+
+function cfgParseDateTime(s) {
+  const m = cfgNorm(s).match(/^(\d{4}-\d{2}-\d{2})(?:[ T](\d{1,2}):(\d{2}))?/);
+  if (!m) {
+    const d = new Date();
+    return { date: d.toISOString().slice(0, 10), hour: '09', min: '00' };
+  }
+  let h = String(parseInt(m[2] || '9', 10)).padStart(2, '0');
+  let mi = String(parseInt(m[3] || '0', 10)).padStart(2, '0');
+  if (parseInt(h, 10) > 23) h = '23';
+  if (parseInt(mi, 10) > 59) mi = '45';
+  return { date: m[1], hour: h, min: mi };
+}
+
+function cfgOptionList(values, selected, labelFn) {
+  return values.map(v => `<option value="${v}"${v === selected ? ' selected' : ''}>${labelFn ? labelFn(v) : v}</option>`).join('');
+}
+
+function cfgHourHtml(prefix, sel) {
+  const hours = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'));
+  if (sel && !hours.includes(sel)) hours.push(sel);
+  return `<select id="${prefix}Hour" class="cfg-time-sel" aria-label="小時">${cfgOptionList(hours, sel)}</select>`;
+}
+
+function cfgMinHtml(prefix, sel) {
+  const mins = CFG_MINUTES.slice();
+  if (sel && !mins.includes(sel)) mins.push(sel);
+  mins.sort();
+  return `<select id="${prefix}Min" class="cfg-time-sel" aria-label="分鐘（每 15 分鐘）">${cfgOptionList(mins, sel, v => CFG_MINUTES.includes(v) ? v : v + ' (原設定)')}</select>`;
+}
+
+function cfgPickerHtml(prefix, label, raw) {
+  const p = cfgParseDateTime(raw);
+  return `<div class="form-group"><label>${label}</label>
+    <div class="cfg-datetime">
+      <input type="date" id="${prefix}Date" value="${p.date}" class="cfg-date-in" aria-label="日期">
+      ${cfgHourHtml(prefix, p.hour)}
+      <span class="cfg-colon">:</span>
+      ${cfgMinHtml(prefix, p.min)}
+    </div>
+    <div class="cfg-preview">寫入格式：<b id="${prefix}Preview">${p.date} ${p.hour}:${p.min}</b></div>
+  </div>`;
+}
+
+function cfgPickerValue(prefix) {
+  const d = document.getElementById(prefix + 'Date');
+  const h = document.getElementById(prefix + 'Hour');
+  const m = document.getElementById(prefix + 'Min');
+  if (!d || !h || !m || !d.value) return '';
+  return `${d.value} ${h.value}:${m.value}`;
+}
+
+function cfgBindPreview(prefix) {
+  const upd = () => {
+    const el = document.getElementById(prefix + 'Preview');
+    if (el) el.textContent = cfgPickerValue(prefix) || '—';
+  };
+  for (const s of ['Date', 'Hour', 'Min']) {
+    const el = document.getElementById(prefix + s);
+    if (el) el.addEventListener('change', upd);
+  }
+  upd();
+}
+
+function cfgValidate(startVal, endVal) {
+  if (!startVal || !endVal) { alert('請揀選開始同結束日期時間'); return false; }
+  if (startVal >= endVal) { alert('結束時間必須遲過開始時間'); return false; }
+  return true;
+}
+
+function cfgYearMonthHtml(now) {
+  const y = now.getFullYear();
+  const years = [y - 1, y, y + 1, y + 2];
+  const months = Array.from({ length: 12 }, (_, i) => i + 1);
+  return {
+    month: `<select id="cfgMonth">${cfgOptionList(months.map(v => String(v).padStart(2, '0')), String(now.getMonth() + 1).padStart(2, '0'), v => v + ' 月')}</select>`,
+    year: `<select id="cfgYear">${cfgOptionList(years.map(String), String(y), v => v + ' 年')}</select>`
+  };
+}
 async function loadExamConfig() {
   const tRes = await fetch(API + '/api/topics', {credentials:'include'});
   const tData = await tRes.json();
@@ -1735,14 +1823,17 @@ function showAddConfig() {
   const topicOptions = topicsList.length > 0 
     ? topicsList.map(t=>`<option value="${t.id}">${t.name} (${t.name_en})</option>`).join('')
     : '<option value="">加載中...</option>';
+  const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  const ymSel = cfgYearMonthHtml(now);
   form.innerHTML = `
     <div class="section-card"><h3>新增考試配置</h3>
+    <div class="cfg-hint">日期同時間全部用選單揀，唔使手打；分鐘以 <b>15 分鐘</b> 為間隔。</div>
     <div class="form-grid">
       <div class="form-group"><label>主題</label><select id="cfgTopic">${topicOptions}</select></div>
-      <div class="form-group"><label>月份</label><input id="cfgMonth" type="number" value="${now.getMonth()+1}" min="1" max="12"></div>
-      <div class="form-group"><label>年份</label><input id="cfgYear" type="number" value="${now.getFullYear()}"></div>
-      <div class="form-group"><label>開始日期(YYYY-MM-DD HH:MM)</label><input id="cfgStart" value="${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-01 09:00"></div>
-      <div class="form-group"><label>結束日期(YYYY-MM-DD HH:MM)</label><input id="cfgEnd" value="${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-28 18:00"></div>
+      <div class="form-group"><label>月份</label>${ymSel.month}</div>
+      <div class="form-group"><label>年份</label>${ymSel.year}</div>
+      ${cfgPickerHtml('cfgStart', '開始日期時間', ym + '-01 09:00')}
+      ${cfgPickerHtml('cfgEnd', '結束日期時間', ym + '-28 18:00')}
       <div class="form-group" style="grid-column:1/-1"><label>考試組別 (不勾選=所有組別)</label>
         <div style="display:flex; gap:12px; flex-wrap:wrap; padding:4px 0">
           ${ALL_GROUPS.map(g=>`<label style="display:flex; align-items:center; gap:4px; cursor:pointer"><input type="checkbox" class="cfgGroup" value="${g}"> <span>${g}</span></label>`).join('')}
@@ -1752,9 +1843,14 @@ function showAddConfig() {
     <button class="btn btn-primary" onclick="addConfig()">確認</button>
     <button class="btn btn-outline" onclick="document.getElementById('configForm').style.display='none'">取消</button>
     </div>`;
+  cfgBindPreview('cfgStart');
+  cfgBindPreview('cfgEnd');
 }
 
 async function addConfig() {
+  const startVal = cfgPickerValue('cfgStart');
+  const endVal = cfgPickerValue('cfgEnd');
+  if (!cfgValidate(startVal, endVal)) return;
   const checkedGroups = Array.from(document.querySelectorAll('.cfgGroup:checked')).map(cb => cb.value);
   const res = await fetch(API + '/api/admin/exam-config', {
     method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include',
@@ -1762,8 +1858,8 @@ async function addConfig() {
       topicId: document.getElementById('cfgTopic').value,
       month: document.getElementById('cfgMonth').value,
       year: document.getElementById('cfgYear').value,
-      startDate: document.getElementById('cfgStart').value,
-      endDate: document.getElementById('cfgEnd').value,
+      startDate: startVal,
+      endDate: endVal,
       groups: checkedGroups.join(',')
     })
   });
@@ -1790,9 +1886,10 @@ async function editConfig(id) {
   form.style.display = 'block';
   form.innerHTML = `
     <div class="section-card"><h3>編輯考試日期</h3>
+    <div class="cfg-hint">日期同時間全部用選單揀，唔使手打；分鐘以 <b>15 分鐘</b> 為間隔。舊設定唔係 15 倍數會保留做「原設定」選項，唔會自動改。</div>
     <div class="form-grid">
-      <div class="form-group"><label>開始日期</label><input id="editCfgStart" value="${config.start_date}"></div>
-      <div class="form-group"><label>結束日期</label><input id="editCfgEnd" value="${config.end_date}"></div>
+      ${cfgPickerHtml('editCfgStart', '開始日期時間', config.start_date)}
+      ${cfgPickerHtml('editCfgEnd', '結束日期時間', config.end_date)}
       <div class="form-group" style="grid-column:1/-1"><label>考試組別 (不勾選=所有組別)</label>
         <div style="display:flex; gap:12px; flex-wrap:wrap; padding:4px 0">
           ${ALL_GROUPS.map(g=>`<label style="display:flex; align-items:center; gap:4px; cursor:pointer"><input type="checkbox" class="editCfgGroup" value="${g}" ${currentGroups.includes(g)?'checked':''}> <span>${g}</span></label>`).join('')}
@@ -1802,16 +1899,21 @@ async function editConfig(id) {
     <button class="btn btn-primary" onclick="saveConfig(${id})">保存</button>
     <button class="btn btn-outline" onclick="document.getElementById('configForm').style.display='none'">取消</button>
     </div>`;
+  cfgBindPreview('editCfgStart');
+  cfgBindPreview('editCfgEnd');
 }
 
 async function saveConfig(id) {
+  const startVal = cfgPickerValue('editCfgStart');
+  const endVal = cfgPickerValue('editCfgEnd');
+  if (!cfgValidate(startVal, endVal)) return;
   const checkedGroups = Array.from(document.querySelectorAll('.editCfgGroup:checked')).map(cb => cb.value);
   await fetch(API + `/api/admin/exam-config/${id}`, {
     method:'PUT', headers:{'Content-Type':'application/json'}, credentials:'include',
     body: JSON.stringify({
       isActive: true,
-      startDate: document.getElementById('editCfgStart').value,
-      endDate: document.getElementById('editCfgEnd').value,
+      startDate: startVal,
+      endDate: endVal,
       groups: checkedGroups.join(',')
     })
   });
