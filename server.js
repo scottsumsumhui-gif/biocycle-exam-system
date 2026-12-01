@@ -4344,6 +4344,54 @@ app.get('/api/admin/allowance/export', authRequired('admin'), requirePermission(
     ws['!cols'] = [{ wch: 14 }, { wch: 16 }, { wch: 10 }, { wch: 16 }, { wch: 12 }, { wch: 80 }, { wch: 50 }];
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Allowance ' + month);
+
+    // ===== 夜急單津貼獨立 sheet（2026-12-01）=====
+    // 同一份 Excel 多加一個分頁，方便會計計糧；只讀 existing 資料，唔寫 prod。
+    // 只列「已批准」先至係實際要出糧嘅錢；pending / rejected 照列但標明狀態，避免會計誤計。
+    try {
+      const wtRows = (await loadJSON(WORKTIME_FILE, [])).filter(r => (r.date || '').startsWith(month + '-'));
+      const nightDec = await loadJSON(NIGHT_APPROVALS_FILE, {});
+      const nightJobs = buildNightJobOverview(wtRows, nightDec && typeof nightDec === 'object' ? nightDec : {});
+      const nAoa = [['夜急單津貼批核 — ' + month], []];
+      nAoa.push(['每張 $300 由當日隊員平分；只有「已批准」會計入出糧。']);
+      nAoa.push([]);
+      nAoa.push(['日期', '單號', '隊員', '分攤人數', '每人金額(HKD)', '狀態', '批准人', '批准日期']);
+      const statusText = { approved: '已批准', pending: '待批准', rejected: '已拒絕' };
+      let approvedJobs = 0, approvedTotal = 0;
+      const perEmp = new Map();
+      for (const j of nightJobs) {
+        nAoa.push([j.date, j.client_no || '—', (j.members || []).join('、'), j.heads, j.share,
+          statusText[j.status] || j.status, j.decided_by || '—', j.decided_at || '—']);
+        if (j.status === 'approved') {
+          approvedJobs++;
+          approvedTotal += j.total;
+          for (const m of (j.members || [])) perEmp.set(m, Math.round(((perEmp.get(m) || 0) + j.share) * 100) / 100);
+        }
+      }
+      if (!nightJobs.length) nAoa.push(['本月無夜急單津貼記錄']);
+      nAoa.push([]);
+      nAoa.push(['已批准張數', approvedJobs, '津貼總額(HKD)', Math.round(approvedTotal * 100) / 100]);
+      nAoa.push([]);
+      nAoa.push(['按隊員汇总（只計已批准）']);
+      nAoa.push(['隊員', '每人津貼合計(HKD)']);
+      if (perEmp.size) {
+        for (const [m, v] of [...perEmp.entries()].sort((a, b) => String(a[0]).localeCompare(String(b[0])))) nAoa.push([m, v]);
+      } else {
+        nAoa.push(['—', 0]);
+      }
+      const nws = XLSX.utils.aoa_to_sheet(nAoa);
+      nws['!cols'] = [{ wch: 14 }, { wch: 12 }, { wch: 46 }, { wch: 12 }, { wch: 16 }, { wch: 12 }, { wch: 24 }, { wch: 14 }];
+      // merge 標題 / 提示 / 汇总標題，避免文字被相鄰格 cut 掉
+      nws['!merges'] = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: 7 } },
+        { s: { r: 2, c: 0 }, e: { r: 2, c: 7 } },
+        { s: { r: nAoa.length - 2, c: 0 }, e: { r: nAoa.length - 2, c: 1 } }
+      ];
+      XLSX.utils.book_append_sheet(wb, nws, '夜急單津貼 ' + month);
+    } catch (e) {
+      console.error('[allowance export] 夜急單津貼 sheet 失敗（唔影響原本津貼 sheet）', e && e.message);
+    }
+
     const buf = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
     res.setHeader('Content-Disposition', 'attachment; filename="allowance_' + month + '.xlsx"');
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
