@@ -4372,6 +4372,7 @@ app.get('/api/admin/allowance/export', authRequired('admin'), requirePermission(
       nAoa.push([]);
       nAoa.push(['已批准張數', approvedJobs, '津貼總額(HKD)', Math.round(approvedTotal * 100) / 100]);
       nAoa.push([]);
+      const summaryTitleRow = nAoa.length;
       nAoa.push(['按隊員汇总（只計已批准）']);
       nAoa.push(['隊員', '每人津貼合計(HKD)']);
       if (perEmp.size) {
@@ -4385,7 +4386,7 @@ app.get('/api/admin/allowance/export', authRequired('admin'), requirePermission(
       nws['!merges'] = [
         { s: { r: 0, c: 0 }, e: { r: 0, c: 7 } },
         { s: { r: 2, c: 0 }, e: { r: 2, c: 7 } },
-        { s: { r: nAoa.length - 2, c: 0 }, e: { r: nAoa.length - 2, c: 1 } }
+        { s: { r: summaryTitleRow, c: 0 }, e: { r: summaryTitleRow, c: 1 } }
       ];
       XLSX.utils.book_append_sheet(wb, nws, '夜急單津貼 ' + month);
     } catch (e) {
