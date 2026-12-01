@@ -3365,6 +3365,16 @@ async function submitFleetFuel() {
     mileage = '';
   }
   if (cost === '' || isNaN(Number(cost)) || Number(cost) <= 0) { alert('請輸入有效油費'); return; }
+  // 2026-12-01：交叉核對總油費同「入油量 × 單價」，避免人手 key 錯小數點（例如 1744.0 key 做 17440）。
+  // 只提醒、不自動改數字；入油量或單價留空就跳過。
+  if (liters !== '' && price !== '' && !isNaN(Number(liters)) && !isNaN(Number(price)) && Number(liters) > 0 && Number(price) > 0) {
+    const expected = Number(liters) * Number(price);
+    const actual = Number(cost);
+    if (expected > 0 && Math.abs(actual - expected) / expected > 0.05) {
+      const msg = `⚠️ 油費同計算唔夾：\n\n入油量 ${liters} L × 單價 $${price} = $${expected.toFixed(2)}\n但你填咗 $${actual}\n\n差咗 ${((Math.abs(actual - expected) / expected) * 100).toFixed(1)}%。\n係咪小數點 key 錯？確定要照 $${actual} 存入？`;
+      if (!confirm(msg)) return;
+    }
+  }
   const hb = await pingHeartbeat();
   if (!hb.ok) { alert('登入狀態已過期，請重新登入。'); await logout(); return; }
   if (plate !== fleetCurrentPlate || !fleetDetailReady) { alert('車輛資料已更新，請重新載入再儲存'); return; }

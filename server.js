@@ -5277,12 +5277,23 @@ app.get('/api/admin/commission/export', authRequired('admin'), requirePermission
     const wb = XLSX.utils.book_new();
     const header = ['記錄編號', '日期', '客戶編號', '入數人', '隊員', '銷售件數', '安裝件數', '小計', '每人應得佣金', '全隊總額', '全隊總佣金', '批核狀態'];
     const rows = [];
+    // 2026-11-30：同一張單有多個隊員時，全隊總額／全隊總佣金合併儲存格，
+    // 避免 Excel 直接 sum 嗰兩欄重複計數（每張單嘅全隊數字只計一次）。
+    const merges = [];
     for (const r of records) {
+      const startRow = rows.length + 1; // +1 = header row
       for (const mem of r.members) {
         rows.push([r.id, r.record_date, r.customer_code ? '#' + r.customer_code : '', r.created_by_emp_name, mem.emp_name, mem.sales, mem.installs, mem.subtotal, r.per_person_commission, r.total_amount, r.total_commission, r.approved ? '已批核' : '未批核']);
       }
+      const endRow = rows.length; // last pushed row (1-based incl header)
+      if (endRow > startRow) {
+        merges.push({ s: { r: startRow, c: 9 }, e: { r: endRow, c: 9 } });  // J 全隊總額
+        merges.push({ s: { r: startRow, c: 10 }, e: { r: endRow, c: 10 } }); // K 全隊總佣金
+      }
     }
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([header, ...rows]), '所有記錄');
+    const sheet = XLSX.utils.aoa_to_sheet([header, ...rows]);
+    if (merges.length) sheet['!merges'] = merges;
+    XLSX.utils.book_append_sheet(wb, sheet, '所有記錄');
 
     const perEmp = {};
     for (const r of records) for (const mem of r.members) {
