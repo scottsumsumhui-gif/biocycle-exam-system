@@ -4393,6 +4393,28 @@ app.delete('/api/admin/commendations/:id', authRequired('admin'), requirePermiss
   }
 });
 
+// 員工自助：我嘅讚賞信（只讀，鎖 session，只返自己有份嗰啲）
+app.get('/api/commendations/me', authRequired('employee'), async (req, res) => {
+  try {
+    const employees = await loadJSON('employees.json', []);
+    const emp = employees.find(e => e.id === req.session.user_id);
+    if (!emp) return res.status(404).json({ success: false, error: '員工不存在' });
+    const me = String(emp.emp_number || '');
+    const all = await loadCommendations();
+    const mine = (all || []).filter(r => r && (r.members || []).some(m => String(m) === me));
+    mine.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    const rows = mine.map(r => ({
+      id: r.id, date: r.date, customer_no: r.customer_no || '',
+      content: r.content || '', amount: Number(r.amount_per_person != null ? r.amount_per_person : COMMENDATION_DEFAULT_AMOUNT),
+      member_count: (r.members || []).length
+    }));
+    const total = Math.round(rows.reduce((s, r) => s + (isFinite(r.amount) ? r.amount : 0), 0) * 100) / 100;
+    res.json({ success: true, emp_number: me, rows, total });
+  } catch (e) {
+    res.status(500).json({ success: false, error: '載入失敗' });
+  }
+});
+
 app.get('/api/admin/allowance/export', authRequired('admin'), requirePermission('allowance'), async (req, res) => {
   try {
     let month = (req.query.month || '').toString().trim();

@@ -299,16 +299,18 @@
 <div id="myRecordsScreen" class="screen" style="display:none">
   <div class="wide-card">
     <h2>&#128202; 記錄 My Records</h2>
-    <div style="display:flex;gap:8px;margin-bottom:16px">
-      <button id="myTabAllow" class="btn btn-sm btn-primary" style="flex:1" onclick="switchMyTab('allow')">考試津貼</button>
-      <button id="myTabOt" class="btn btn-sm btn-outline" style="flex:1" onclick="switchMyTab('ot')">當月 OT</button>
-      <button id="myTabMeet" class="btn btn-sm btn-outline" style="flex:1" onclick="switchMyTab('meet')">會議記錄</button>
-      <button id="myTabComm" class="btn btn-sm btn-outline" style="flex:1" onclick="switchMyTab('comm')">佣金狀態</button>
+    <div style="display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap">
+      <button id="myTabAllow" class="btn btn-sm btn-primary" style="flex:1 1 100px;min-width:92px" onclick="switchMyTab('allow')">考試津貼</button>
+      <button id="myTabOt" class="btn btn-sm btn-outline" style="flex:1 1 100px;min-width:92px" onclick="switchMyTab('ot')">當月 OT</button>
+      <button id="myTabMeet" class="btn btn-sm btn-outline" style="flex:1 1 100px;min-width:92px" onclick="switchMyTab('meet')">會議記錄</button>
+      <button id="myTabComm" class="btn btn-sm btn-outline" style="flex:1 1 100px;min-width:92px" onclick="switchMyTab('comm')">佣金狀態</button>
+      <button id="myTabPraise" class="btn btn-sm btn-outline" style="flex:1 1 100px;min-width:92px" onclick="switchMyTab('praise')">讚賞信</button>
     </div>
     <div id="myAllowPane"></div>
     <div id="myOtPane" style="display:none"></div>
     <div id="myMeetPane" style="display:none"></div>
     <div id="myCommPane" style="display:none"></div>
+    <div id="myPraisePane" style="display:none"></div>
     <button class="btn btn-outline btn-block mt-16" onclick="showHome()">返回主板面 Back</button>
   </div>
 </div>
@@ -2891,8 +2893,8 @@ async function showMyResults() {
 
 // ===== MY RECORDS (記錄：考試津貼 + 當月 OT + 會議記錄) =====
 function switchMyTab(tab) {
-  const panes = { allow: 'myAllowPane', ot: 'myOtPane', meet: 'myMeetPane', comm: 'myCommPane' };
-  const btns = { allow: 'myTabAllow', ot: 'myTabOt', meet: 'myTabMeet', comm: 'myTabComm' };
+  const panes = { allow: 'myAllowPane', ot: 'myOtPane', meet: 'myMeetPane', comm: 'myCommPane', praise: 'myPraisePane' };
+  const btns = { allow: 'myTabAllow', ot: 'myTabOt', meet: 'myTabMeet', comm: 'myTabComm', praise: 'myTabPraise' };
   const on = 'btn btn-sm btn-primary', off = 'btn btn-sm btn-outline';
   for (const k of Object.keys(panes)) {
     const p = document.getElementById(panes[k]);
@@ -2901,6 +2903,7 @@ function switchMyTab(tab) {
     if (b) b.className = (k === tab) ? on : off;
   }
   if (tab === 'comm') loadMyCommissionStatus();
+  if (tab === 'praise') loadMyCommendations();
 }
 
 function recentMonths(n) {
@@ -2932,6 +2935,36 @@ async function showMyRecords() {
   loadMyOt();
   loadMyMeetings();
   loadMyCommissionStatus();
+  loadMyCommendations();
+}
+
+// ===== 記錄：我嘅讚賞信（admin 登記後，技術員睇到自己有份嗰啲）=====
+async function loadMyCommendations() {
+  const el = document.getElementById('myPraisePane');
+  if (!el) return;
+  el.innerHTML = '<p style="color:var(--text-light)">載入中…</p>';
+  try {
+    const res = await fetch(API + '/api/commendations/me', { credentials: 'include' });
+    const d = await res.json();
+    if (!d.success) { el.innerHTML = '<p style="color:var(--accent)">載入失敗，請重新整理</p>'; return; }
+    const rows = d.rows || [];
+    if (!rows.length) {
+      el.innerHTML = '<p style="color:var(--text-light)">你暫時未有讚賞信獎賞記錄。</p>';
+      return;
+    }
+    let html = `<p style="color:var(--text-light);font-size:13px;margin:0 0 10px">以下係客戶讚賞信中提及你嘅記錄，每張你可得 <b style="color:var(--success)">HKD ${fmtMoney(d.total)}</b>（共 ${rows.length} 張）。</p>`;
+    for (const r of rows) {
+      html += `<div style="border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--card-bg)">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+          <b style="font-size:14px">&#128140; ${esc(r.date)} · 客戶編號 ${esc(r.customer_no || '—')}</b>
+          <span style="color:var(--success);font-weight:bold">HKD ${fmtMoney(r.amount)}</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-light);margin-bottom:6px">同張信共 ${r.member_count} 位技術員獲獎賞</div>
+        <div style="white-space:pre-wrap;line-height:1.6;font-size:13px">${esc(r.content)}</div>
+      </div>`;
+    }
+    el.innerHTML = html;
+  } catch (e) { el.innerHTML = '<p style="color:var(--accent)">載入失敗，請重新整理</p>'; }
 }
 
 // ===== 記錄：佣金狀態（服務銷售狀態 + 渠網佣金批核，只顯示自己有份嘅記錄）=====
