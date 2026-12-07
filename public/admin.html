@@ -3184,19 +3184,25 @@ async function loadAllowanceAdmin() {
 function renderAllowance(data) {
   const body = document.getElementById('adminBody');
   const month = data.month;
-  let html = '<h2>&#128176; 技術員考試津貼 (Allowance)</h2>';
+  window._allowanceMonth = month;
+  let html = '<h2>&#128176; 津貼及讚賞信管理 (Allowance)</h2>';
   html += `<div style="margin:12px 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap">
     <label>出糧月份：</label>
     <input id="allowanceMonthInput" type="month" value="${month}" style="padding:6px">
     <button class="btn btn-sm btn-primary" onclick="window._allowanceMonth=document.getElementById('allowanceMonthInput').value; loadAllowanceAdmin()">查看</button>
     <button class="btn btn-sm btn-outline" onclick="exportAllowanceExcel()">&#128229; 匯出出糧 Excel</button>
   </div>`;
+  // 子分頁（同佣金頁「渠網佣金／服務銷售」一致）：考試津貼 / 讚賞信獎賞
+  html += `<div style="display:flex; gap:6px; margin:10px 0; border-bottom:1px solid #ddd">
+    <button class="btn btn-sm btn-outline" id="allowanceTabMain" onclick="switchAllowanceSubTab('main')" style="border-radius:6px 6px 0 0">考試津貼</button>
+    <button class="btn btn-sm btn-outline" id="allowanceTabComm" onclick="switchAllowanceSubTab('comm')" style="border-radius:6px 6px 0 0">讚賞信獎賞</button>
+  </div>`;
+  html += '<div id="allowanceMainPane">';
   html += `<div style="margin:10px 0; padding:10px 14px; background:#e8f5e9; border:1px solid #4caf50; border-radius:8px; font-weight:bold">
     ${month} 全體技術員津貼總額 = <span style="color:#2e7d32">HKD ${data.grandTotal.toLocaleString()}</span>
     （${data.rows.length} 位 eligible 技術員）<br>
     <span style="font-size:13px;font-weight:normal;color:#555">客戶讚賞信獎賞金 = <b style="color:#1565c0">HKD ${(data.commendationTotal || 0).toLocaleString()}</b></span>
   </div>`;
-  html += '<div id="commendationsBox"></div>';
   if (data.lastAutoUpdate) {
     html += `<div style="margin:4px 0 12px; font-size:13px; color:#555">🕒 津貼最後自動更新：<b>${new Date(data.lastAutoUpdate).toLocaleString('zh-HK',{timeZone:'Asia/Hong_Kong'})}</b>（UTC+8）— 新考試交卷/批改後自動 mark</div>`;
   } else {
@@ -3233,8 +3239,32 @@ function renderAllowance(data) {
     html += `<tr><td>${r.emp_number}</td><td>${r.name}</td><td>${r.level}</td><td style="font-weight:bold;color:${color}">$${r.total}</td><td>${r.activeCount}/6</td><td style="line-height:1.5">${bd}</td><td style="font-weight:bold;color:#1565c0">${r.commendation ? '$' + r.commendation : '—'}</td></tr>`;
   }
   html += '</tbody></table></div>';
+  html += '</div>'; // allowanceMainPane
+  html += '<div id="allowanceCommPane" style="display:none"><div id="commendationsBox"></div></div>';
   body.innerHTML = html;
   renderCommendationsBox(month); // 異步載入讚賞信管理區塊
+  switchAllowanceSubTab(window._allowanceSubTab || 'main');
+}
+
+// 津貼頁子分頁切換（保留用戶上次揀嘅 tab，新增/刪除後 reload 都唔會跳返）
+function switchAllowanceSubTab(which) {
+  window._allowanceSubTab = which;
+  const btnM = document.getElementById('allowanceTabMain');
+  const btnC = document.getElementById('allowanceTabComm');
+  if (!btnM || !btnC) return;
+  const paneM = document.getElementById('allowanceMainPane');
+  const paneC = document.getElementById('allowanceCommPane');
+  if (which === 'comm') {
+    btnC.classList.add('btn-primary'); btnC.classList.remove('btn-outline');
+    btnM.classList.add('btn-outline'); btnM.classList.remove('btn-primary');
+    if (paneM) paneM.style.display = 'none';
+    if (paneC) paneC.style.display = 'block';
+  } else {
+    btnM.classList.add('btn-primary'); btnM.classList.remove('btn-outline');
+    btnC.classList.add('btn-outline'); btnC.classList.remove('btn-primary');
+    if (paneM) paneM.style.display = 'block';
+    if (paneC) paneC.style.display = 'none';
+  }
 }
 
 // ===== 客戶讚賞信獎賞金（2026-12-07）=====
