@@ -4193,6 +4193,8 @@ app.get('/api/admin/allowance', authRequired('admin'), requirePermission('allowa
     if (!/^\d{4}-\d{2}$/.test(month)) return res.status(400).json({ success: false, error: '月份格式錯誤 (YYYY-MM)' });
     const store = await loadJSON('allowance.json', {});
     const employees = await loadJSON('employees.json', []);
+    const commendations = await loadCommendations();
+    const commendationPer = commendationPerEmp(commendationRowsForMonth(commendations, month));
     const rows = [];
     let grandTotal = 0;
     let lastAutoUpdate = null;
@@ -4202,6 +4204,7 @@ app.get('/api/admin/allowance', authRequired('admin'), requirePermission('allowa
       if (String(emp.emp_number || '').startsWith('TEST')) continue;
       const recs = store[emp.emp_number] || {};
       const am = AAL.allowanceForMonth(store, emp.emp_number, month);
+      const commAmt = commendationPer.get(String(emp.emp_number)) || 0;
       // 6 卷全部列埋 mark 痕跡（包括 suspended 卷），唔只 active 卷
       const breakdown = ALLOWANCE_TOPICS.map(t => {
         const r = recs[t];
@@ -4229,7 +4232,7 @@ app.get('/api/admin/allowance', authRequired('admin'), requirePermission('allowa
         };
       });
       grandTotal += am.total;
-      rows.push({ emp_number: emp.emp_number, name: emp.name, level: emp.level, total: am.total, activeCount: am.activeCount, breakdown });
+      rows.push({ emp_number: emp.emp_number, name: emp.name, level: emp.level, total: am.total, activeCount: am.activeCount, breakdown, commendation: commAmt });
       // 補考到期：有 suspension 且補考月 <= 當月 且未補考
       for (const t of ALLOWANCE_TOPICS) {
         const r = recs[t];
@@ -4244,7 +4247,9 @@ app.get('/api/admin/allowance', authRequired('admin'), requirePermission('allowa
     }
     rows.sort((a, b) => b.total - a.total);
     makeupDue.sort((a, b) => (a.makeup_month || '').localeCompare(b.makeup_month || ''));
-    res.json({ success: true, month, rows, grandTotal, makeupDue, lastAutoUpdate, topicNames: ALLOWANCE_TOPIC_NAMES });
+    res.json({ success: true, month, rows, grandTotal, makeupDue, lastAutoUpdate,
+      commendationTotal: Math.round([...commendationPer.values()].reduce((s, v) => s + v, 0) * 100) / 100,
+      topicNames: ALLOWANCE_TOPIC_NAMES });
   } catch (e) {
     res.status(500).json({ success: false, error: '計算失敗' });
   }
@@ -4293,6 +4298,101 @@ app.get('/api/allowance/me', authRequired('employee'), async (req, res) => {
   }
 });
 
+// ===== 客戶讚賞信獎賞金（2026-12-07）=====
+// 客戶 send 讚賞信 → 獎賞該 team 技術員；每張可自訂每人金額（預設 $200）。
+// 資料獨立存 commendation_rewards.json，唔撈 allowance.json / 考試津貼。
+// 月份歸屬用 record.date 嘅 YYYY-MM。
+const COMMENDATIONS_FILE = 'commendation_rewards.json';
+const COMMENDATION_DEFAULT_AMOUNT = 200;
+async function loadCommendations() {
+  const list = await loadJSON(COMMENDATIONS_FILE, []);
+  return Array.isArray(list) ? list : [];
+}
+function commendationRowsForMonth(list, month) {
+  return (list || []).filter(r => r && String(r.date || '').slice(0, 7) === month);
+}
+function commendationPerEmp(rows) {
+  const per = new Map();
+  for (const r of rows || []) {
+    const amount = Number(r.amount_per_person != null ? r.amount_per_person : COMMENDATION_DEFAULT_AMOUNT);
+    if (!isFinite(amount) || amount <= 0) continue;
+    for (const n of (r.members || [])) {
+      const key = String(n);
+      per.set(key, Math.round(((per.get(key) || 0) + amount) * 100) / 100);
+    }
+  }
+  return per;
+}
+async function commendationTotalForEmp(list, month, empNumber) {
+  const rows = commendationRowsForMonth(list, month);
+  const per = commendationPerEmp(rows);
+  return per.get(String(empNumber)) || 0;
+}
+
+// admin：列出某月讚賞信（附全體 active 技術員名單，方便前端下拉）
+app.get('/api/admin/commendations', authRequired('admin'), requirePermission('allowance'), async (req, res) => {
+  try {
+    let month = (req.query.month || '').toString().trim();
+    if (!month) month = todayHK().slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(month)) return res.status(400).json({ success: false, error: '月份格式錯誤 (YYYY-MM)' });
+    const all = await loadCommendations();
+    const rows = commendationRowsForMonth(all, month).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    const employees = await loadJSON('employees.json', []);
+    const staff = employees.filter(e => e && e.active !== 0 && !String(e.emp_number || '').startsWith('TEST'))
+      .map(e => ({ emp_number: e.emp_number, name: e.name, level: e.level }));
+    res.json({ success: true, month, rows, staff, defaultAmount: COMMENDATION_DEFAULT_AMOUNT,
+      totalAmount: Math.round([...commendationPerEmp(rows).values()].reduce((s, v) => s + v, 0) * 100) / 100 });
+  } catch (e) {
+    res.status(500).json({ success: false, error: '載入失敗' });
+  }
+});
+
+// admin：新增讚賞信紀錄
+app.post('/api/admin/commendations', authRequired('admin'), requirePermission('allowance'), async (req, res) => {
+  try {
+    const b = req.body || {};
+    const date = String(b.date || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ success: false, error: '日期格式錯誤 (YYYY-MM-DD)' });
+    const customerNo = String(b.customer_no || '').trim().slice(0, 60);
+    if (!customerNo) return res.status(400).json({ success: false, error: '請填客戶編號' });
+    const content = String(b.content || '').trim().slice(0, 2000);
+    if (!content) return res.status(400).json({ success: false, error: '請填讚賞內容' });
+    let members = Array.isArray(b.members) ? b.members : [];
+    members = [...new Set(members.map(m => String(m || '').trim()).filter(Boolean))];
+    if (!members.length) return res.status(400).json({ success: false, error: '請揀至少一位技術員' });
+    const amount = Number(b.amount_per_person);
+    if (!isFinite(amount) || amount <= 0 || amount > 100000) return res.status(400).json({ success: false, error: '每人金額無效' });
+    const admins = await loadJSON('admins.json', []);
+    const me = admins.find(a => a.id === req.session.user_id);
+    const list = await loadCommendations();
+    const rec = {
+      id: Date.now(), date, customer_no: customerNo, members, content,
+      amount_per_person: Math.round(amount * 100) / 100,
+      created_at: nowStr(), by: req.session.user_id,
+      by_name: (me && (me.display_name || me.username)) || ('admin#' + req.session.user_id)
+    };
+    list.push(rec);
+    await saveJSON(COMMENDATIONS_FILE, list);
+    res.json({ success: true, record: rec });
+  } catch (e) {
+    res.status(500).json({ success: false, error: '儲存失敗' });
+  }
+});
+
+// admin：刪除讚賞信紀錄
+app.delete('/api/admin/commendations/:id', authRequired('admin'), requirePermission('allowance'), async (req, res) => {
+  try {
+    const list = await loadCommendations();
+    const before = list.length;
+    const next = list.filter(r => String(r.id) !== String(req.params.id));
+    if (next.length === before) return res.status(404).json({ success: false, error: '找不到記錄（可能已刪除）' });
+    await saveJSON(COMMENDATIONS_FILE, next);
+    res.json({ success: true });
+  } catch (e) {
+    res.status(500).json({ success: false, error: '刪除失敗' });
+  }
+});
+
 app.get('/api/admin/allowance/export', authRequired('admin'), requirePermission('allowance'), async (req, res) => {
   try {
     let month = (req.query.month || '').toString().trim();
@@ -4300,13 +4400,18 @@ app.get('/api/admin/allowance/export', authRequired('admin'), requirePermission(
     if (!/^\d{4}-\d{2}$/.test(month)) return res.status(400).send('月份格式錯誤 (YYYY-MM)');
     const store = await loadJSON('allowance.json', {});
     const employees = await loadJSON('employees.json', []);
+    const commendations = await loadCommendations();
+    const commendationPer = commendationPerEmp(commendationRowsForMonth(commendations, month));
     const rows = [];
     let grandTotal = 0;
+    let commendationGrand = 0;
     for (const emp of employees) {
       if (ALLOWANCE_EXEMPT.has(emp.level)) continue;
       if (String(emp.emp_number || '').startsWith('TEST')) continue;
       const recs = store[emp.emp_number] || {};
       const am = AAL.allowanceForMonth(store, emp.emp_number, month);
+      const commAmt = commendationPer.get(String(emp.emp_number)) || 0;
+      commendationGrand += commAmt;
       // 6 卷全列，清楚標示 active / 不合格 / 補考狀態
       const parts = ALLOWANCE_TOPICS.map(t => {
         const r = recs[t];
@@ -4334,14 +4439,14 @@ app.get('/api/admin/allowance/export', authRequired('admin'), requirePermission(
         return `${ALLOWANCE_TOPIC_NAMES[t]} ${examMonth} 不合格，補考 ${s.makeup_month || ''}`;
       }).filter(Boolean);
       grandTotal += am.total;
-      rows.push([emp.emp_number, emp.name, emp.level, am.total, am.activeCount, parts.join(' / '), remarks.join('；')]);
+      rows.push([emp.emp_number, emp.name, emp.level, am.total, am.activeCount, parts.join(' / '), remarks.join('；'), commAmt]);
     }
     const aoa = [['技術員考試津貼出糧表 — ' + month], []];
-    aoa.push(['員工編號', '姓名', '職級', '當月津貼(HKD)', 'Active卷數', '津貼明細 (卷 / window / 狀態)', '備註 (不合格/補考)']);
+    aoa.push(['員工編號', '姓名', '職級', '當月津貼(HKD)', 'Active卷數', '津貼明細 (卷 / window / 狀態)', '備註 (不合格/補考)', '讚賞信獎賞(HKD)']);
     for (const r of rows) aoa.push(r);
-    aoa.push([]); aoa.push(['合計', '', '', grandTotal, '', '']);
+    aoa.push([]); aoa.push(['合計', '', '', grandTotal, '', '', '', Math.round(commendationGrand * 100) / 100]);
     const ws = XLSX.utils.aoa_to_sheet(aoa);
-    ws['!cols'] = [{ wch: 14 }, { wch: 16 }, { wch: 10 }, { wch: 16 }, { wch: 12 }, { wch: 80 }, { wch: 50 }];
+    ws['!cols'] = [{ wch: 14 }, { wch: 16 }, { wch: 10 }, { wch: 16 }, { wch: 12 }, { wch: 80 }, { wch: 50 }, { wch: 18 }];
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Allowance ' + month);
 
@@ -4391,6 +4496,49 @@ app.get('/api/admin/allowance/export', authRequired('admin'), requirePermission(
       XLSX.utils.book_append_sheet(wb, nws, '夜急單津貼 ' + month);
     } catch (e) {
       console.error('[allowance export] 夜急單津貼 sheet 失敗（唔影響原本津貼 sheet）', e && e.message);
+    }
+
+    // ===== 客戶讚賞信獎賞金 獨立 sheet（2026-12-07）=====
+    // 每張讚賞信逐條列，每人金額可自訂（預設 $200）；按隊員汇总畀會計直接計糧。
+    try {
+      const cRows = commendationRowsForMonth(commendations, month)
+        .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+      const cPer = commendationPerEmp(cRows);
+      const cAoa = [['客戶讚賞信獎賞金 — ' + month], []];
+      cAoa.push(['每張讚賞信每位列出嘅技術員各得指定金額（預設 HKD 200）；同一技術員月內多張會逐張累加。']);
+      cAoa.push([]);
+      cAoa.push(['日期', '客戶編號', '技術員', '人數', '每人金額(HKD)', '該張總額(HKD)', '讚賞內容', '登記人', '登記時間']);
+      let cTotal = 0;
+      for (const r of cRows) {
+        const amt = Number(r.amount_per_person != null ? r.amount_per_person : COMMENDATION_DEFAULT_AMOUNT);
+        const heads = (r.members || []).length;
+        const rowTotal = Math.round(amt * heads * 100) / 100;
+        cTotal += rowTotal;
+        cAoa.push([r.date, r.customer_no || '—', (r.members || []).join('、'), heads, amt, rowTotal,
+          r.content || '', r.by_name || '—', r.created_at || '—']);
+      }
+      if (!cRows.length) cAoa.push(['本月無讚賞信獎賞記錄']);
+      cAoa.push([]);
+      cAoa.push(['讚賞信張數', cRows.length, '獎賞總額(HKD)', Math.round(cTotal * 100) / 100]);
+      cAoa.push([]);
+      const cSummaryTitleRow = cAoa.length;
+      cAoa.push(['按隊員汇总（每人每張計一次）']);
+      cAoa.push(['技術員', '獎賞合計(HKD)']);
+      if (cPer.size) {
+        for (const [m, v] of [...cPer.entries()].sort((a, b) => String(a[0]).localeCompare(String(b[0])))) cAoa.push([m, v]);
+      } else {
+        cAoa.push(['—', 0]);
+      }
+      const cws = XLSX.utils.aoa_to_sheet(cAoa);
+      cws['!cols'] = [{ wch: 14 }, { wch: 14 }, { wch: 40 }, { wch: 10 }, { wch: 16 }, { wch: 16 }, { wch: 60 }, { wch: 20 }, { wch: 20 }];
+      cws['!merges'] = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: 8 } },
+        { s: { r: 2, c: 0 }, e: { r: 2, c: 8 } },
+        { s: { r: cSummaryTitleRow, c: 0 }, e: { r: cSummaryTitleRow, c: 1 } }
+      ];
+      XLSX.utils.book_append_sheet(wb, cws, '讚賞信獎賞 ' + month);
+    } catch (e) {
+      console.error('[allowance export] 讚賞信獎賞 sheet 失敗（唔影響原本津貼 sheet）', e && e.message);
     }
 
     const buf = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });

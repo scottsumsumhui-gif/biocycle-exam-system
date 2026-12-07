@@ -3193,8 +3193,10 @@ function renderAllowance(data) {
   </div>`;
   html += `<div style="margin:10px 0; padding:10px 14px; background:#e8f5e9; border:1px solid #4caf50; border-radius:8px; font-weight:bold">
     ${month} 全體技術員津貼總額 = <span style="color:#2e7d32">HKD ${data.grandTotal.toLocaleString()}</span>
-    （${data.rows.length} 位 eligible 技術員）
+    （${data.rows.length} 位 eligible 技術員）<br>
+    <span style="font-size:13px;font-weight:normal;color:#555">客戶讚賞信獎賞金 = <b style="color:#1565c0">HKD ${(data.commendationTotal || 0).toLocaleString()}</b></span>
   </div>`;
+  html += '<div id="commendationsBox"></div>';
   if (data.lastAutoUpdate) {
     html += `<div style="margin:4px 0 12px; font-size:13px; color:#555">🕒 津貼最後自動更新：<b>${new Date(data.lastAutoUpdate).toLocaleString('zh-HK',{timeZone:'Asia/Hong_Kong'})}</b>（UTC+8）— 新考試交卷/批改後自動 mark</div>`;
   } else {
@@ -3209,7 +3211,7 @@ function renderAllowance(data) {
     }
     html += '</tbody></table></div>';
   }
-  html += '<div class="table-scroll"><table class="data-table"><thead><tr><th>員工編號</th><th>姓名</th><th>職級</th><th>當月津貼</th><th>Active 卷數</th><th>明細 (卷 / window / mark 痕跡)</th></tr></thead><tbody>';
+  html += '<div class="table-scroll"><table class="data-table"><thead><tr><th>員工編號</th><th>姓名</th><th>職級</th><th>當月津貼</th><th>Active 卷數</th><th>明細 (卷 / window / mark 痕跡)</th><th>讚賞信獎賞</th></tr></thead><tbody>';
   for (const r of data.rows) {
     const bd = r.breakdown.map(b => {
       const mark = b.markedAt
@@ -3228,10 +3230,102 @@ function renderAllowance(data) {
       return `<span${col}>${b.name}</span> <span style="color:#888">(${b.window})</span><br><span style="font-size:11px;color:#999">mark: ${mark}</span>${failLines ? '<br>' + failLines : ''}`;
     }).join('<br><br>') || '<span style="color:#999">—</span>';
     const color = r.total >= 2400 ? '#2e7d32' : (r.total < 2400 ? '#e65100' : '#333');
-    html += `<tr><td>${r.emp_number}</td><td>${r.name}</td><td>${r.level}</td><td style="font-weight:bold;color:${color}">$${r.total}</td><td>${r.activeCount}/6</td><td style="line-height:1.5">${bd}</td></tr>`;
+    html += `<tr><td>${r.emp_number}</td><td>${r.name}</td><td>${r.level}</td><td style="font-weight:bold;color:${color}">$${r.total}</td><td>${r.activeCount}/6</td><td style="line-height:1.5">${bd}</td><td style="font-weight:bold;color:#1565c0">${r.commendation ? '$' + r.commendation : '—'}</td></tr>`;
   }
   html += '</tbody></table></div>';
   body.innerHTML = html;
+  renderCommendationsBox(month); // 異步載入讚賞信管理區塊
+}
+
+// ===== 客戶讚賞信獎賞金（2026-12-07）=====
+async function renderCommendationsBox(month) {
+  const box = document.getElementById('commendationsBox');
+  if (!box) return;
+  try {
+    const r = await fetch(API + '/api/admin/commendations?month=' + encodeURIComponent(month), { credentials: 'include' });
+    const data = await r.json();
+    if (!data.success) { box.innerHTML = '<p style="color:#c62828">讚賞信資料載入失敗</p>'; return; }
+    window._commStaff = data.staff || [];
+    window._commRows = data.rows || [];
+    let html = `<h3 style="margin:18px 0 8px">&#128140; 客戶讚賞信獎賞金 <span style="font-size:13px;color:#666">— ${month}</span></h3>`;
+    html += `<div style="margin:8px 0;padding:10px 12px;background:#e3f2fd;border:1px solid #90caf9;border-radius:8px">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <label>日期：<input type="date" id="commDate" value="${month}-01" style="padding:5px"></label>
+        <label>客戶編號：<input type="text" id="commCustomer" placeholder="例：93752" style="padding:5px;width:110px"></label>
+        <label>每人金額(HKD)：<input type="number" id="commAmount" value="${data.defaultAmount}" min="1" step="1" style="padding:5px;width:90px"></label>
+        <button class="btn btn-sm btn-primary" onclick="openCommendationModal()">＋ 新增讚賞信</button>
+      </div>
+      <div style="font-size:12px;color:#555;margin-top:6px">每張信每位列出嘅技術員各得指定金額（預設 $200）；同一技術員月內多張會逐張累加。</div>
+    </div>`;
+    if (data.rows.length) {
+      html += '<div class="table-scroll"><table class="data-table"><thead><tr><th>日期</th><th>客戶編號</th><th>技術員</th><th>人數</th><th>每人金額</th><th>該張總額</th><th>內容</th><th>登記人</th><th></th></tr></thead><tbody>';
+      for (const row of data.rows) {
+        const amt = Number(row.amount_per_person != null ? row.amount_per_person : 200);
+        html += `<tr><td>${esc(row.date)}</td><td>${esc(row.customer_no)}</td><td>${esc((row.members || []).join('、'))}</td><td>${(row.members || []).length}</td><td>$${amt}</td><td style="font-weight:bold">$${Math.round(amt * (row.members || []).length * 100) / 100}</td><td style="max-width:280px">${esc(row.content)}</td><td>${esc(row.by_name || '—')}</td>
+          <td><button class="btn btn-xs btn-outline" style="color:#c62828" onclick="deleteCommendation(${row.id})">刪除</button></td></tr>`;
+      }
+      html += '</tbody></table></div>';
+    } else {
+      html += '<p style="color:#999">本月尚未有讚賞信獎賞記錄。</p>';
+    }
+    box.innerHTML = html;
+  } catch (e) {
+    box.innerHTML = '<p style="color:#c62828">讚賞信資料載入失敗</p>';
+  }
+}
+
+function openCommendationModal() {
+  const date = document.getElementById('commDate').value;
+  const customer = document.getElementById('commCustomer').value.trim();
+  const amount = document.getElementById('commAmount').value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { alert('日期格式錯誤'); return; }
+  if (!customer) { alert('請填客戶編號'); return; }
+  const amt = Number(amount);
+  if (!isFinite(amt) || amt <= 0) { alert('每人金額無效'); return; }
+  const staff = window._commStaff || [];
+  if (!staff.length) { alert('冇技術員名單'); return; }
+  const list = staff.map(s => `<label style="display:inline-block;margin:4px 12px 4px 0;min-width:200px"><input type="checkbox" class="commMember" value="${esc(s.emp_number)}"> ${esc(s.emp_number)} ${esc(s.name)}</label>`).join('');
+  const overlay = document.createElement('div');
+  overlay.id = 'commModal';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center';
+  overlay.innerHTML = `<div style="background:#fff;color:#222;border-radius:12px;padding:20px;max-width:640px;width:92%;max-height:86vh;overflow:auto">
+    <h3 style="margin:0 0 12px">新增讚賞信獎賞 — ${esc(date)} / ${esc(customer)}</h3>
+    <div style="font-weight:bold;margin-bottom:6px">揀選技術員（可多選）：</div>
+    <div style="margin-bottom:12px;padding:8px;border:1px solid #ddd;border-radius:8px">${list}</div>
+    <label style="display:block;margin-bottom:8px">讚賞內容：<br><textarea id="commContent" rows="5" style="width:100%;padding:8px;box-sizing:border-box" placeholder="貼上客戶讚賞信內容或摘要"></textarea></label>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+      <button class="btn btn-sm btn-outline" onclick="document.getElementById('commModal').remove()">取消</button>
+      <button class="btn btn-sm btn-primary" onclick="submitCommendation()">儲存</button>
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+}
+
+async function submitCommendation() {
+  const date = document.getElementById('commDate').value;
+  const customer = document.getElementById('commCustomer').value.trim();
+  const amount = document.getElementById('commAmount').value;
+  const content = document.getElementById('commContent').value.trim();
+  const members = [...document.querySelectorAll('.commMember:checked')].map(el => el.value);
+  if (!members.length) { alert('請揀至少一位技術員'); return; }
+  if (!content) { alert('請填讚賞內容'); return; }
+  const r = await fetch(API + '/api/admin/commendations', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+    body: JSON.stringify({ date, customer_no: customer, members, content, amount_per_person: Number(amount) })
+  });
+  const j = await r.json();
+  if (!j.success) { alert(j.error || '儲存失敗'); return; }
+  const modal = document.getElementById('commModal'); if (modal) modal.remove();
+  document.getElementById('commCustomer').value = '';
+  loadAllowanceAdmin();
+}
+
+async function deleteCommendation(id) {
+  if (!confirm('確定刪除呢張讚賞信獎賞記錄？')) return;
+  const r = await fetch(API + '/api/admin/commendations/' + encodeURIComponent(id), { method: 'DELETE', credentials: 'include' });
+  const j = await r.json();
+  if (!j.success) { alert(j.error || '刪除失敗'); return; }
+  loadAllowanceAdmin();
 }
 
 async function exportAllowanceExcel() {
